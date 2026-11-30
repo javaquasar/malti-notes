@@ -172,7 +172,8 @@
   );
   right: auto;
   bottom: max(18px, calc(env(safe-area-inset-bottom) + 12px));
-  z-index: 40;
+  /* Keep the shortcut below the header's dropdowns. */
+  z-index: 20;
   max-width: calc(100vw - 24px);
   display: inline-flex;
   align-items: center;

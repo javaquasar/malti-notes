@@ -138,8 +138,8 @@ async function main() {
   try {
     const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
     // Initial service-worker activation reloads its current page. Settle that
-    // navigation before the course/review/progress suites assert their feature DOM.
-    if (["course", "review-games", "progress-storage"].includes(requestedSuite)) {
+    // navigation before these suites start checking page content.
+    if (["course", "review-games", "progress-storage", "visual-contracts"].includes(requestedSuite)) {
       const warmup = await context.newPage();
       const warmupErrors = [];
       warmup.on("pageerror", (error) => warmupErrors.push(error.message));
@@ -861,6 +861,30 @@ async function main() {
         await page.locator('.site-nav-panel a[href="./review_cards.html"]').isVisible(),
         "Mobile navigation does not provide an accessible Review Cards link."
       );
+
+      await page.setViewportSize({ width: 1080, height: 900 });
+      await openCleanPage(page, "homonyms_synonyms.html");
+      const grammar = page.locator(".nav-group").filter({ has: page.getByText("Grammar", { exact: true }) });
+      if (!(await grammar.evaluate((element) => element.open))) await grammar.locator("summary").click();
+      assert(await grammar.evaluate((element) => element.open), "The Grammar menu did not open.");
+      const targets = await grammar.locator(".nav-menu a").evaluateAll((links) => {
+        const shortcut = document.querySelector(".review-fab").getBoundingClientRect();
+        return links.flatMap((link) => {
+          const bounds = link.getBoundingClientRect();
+          const left = Math.max(bounds.left, shortcut.left);
+          const right = Math.min(bounds.right, shortcut.right);
+          const top = Math.max(bounds.top, shortcut.top);
+          const bottom = Math.min(bounds.bottom, shortcut.bottom);
+          if (left >= right || top >= bottom) return [];
+          const x = (left + right) / 2;
+          const y = (top + bottom) / 2;
+          return [{ x, y, href: link.href, clickable: link.contains(document.elementFromPoint(x, y)) }];
+        });
+      });
+      assert(targets.length > 0, "The desktop fixture does not exercise the overlap with Review.");
+      assert(targets.every((target) => target.clickable), "The floating Review shortcut covers Grammar links.");
+      const target = targets[0];
+      await Promise.all([page.waitForURL(target.href), page.mouse.click(target.x, target.y)]);
     });
 
     await runTest(context, "section review controls stay compact on mobile", async (page) => {
