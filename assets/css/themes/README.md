@@ -25,6 +25,13 @@ which follow the menu instead of being pinned to the right edge, move left by
 about 50px. Header height does not change, and themes within the same font
 family keep identical positions.
 
+The theme select uses `field-sizing: content`, so its width follows the selected
+theme name instead of the longest option. Without it, adding "Valletta Night"
+widened the switcher enough to wrap the header onto a second row on Linux
+(DejaVu fonts) at 1280px in every theme. Long theme names still matter: with
+valletta-night selected on Linux the header wraps to two rows. Browsers without
+`field-sizing` support (Firefox, Safari) size the select to the longest option.
+
 This is expected, not a layout bug. If the shift becomes a problem, prefer
 pinning the search field and theme switcher to the right edge in
 `../site/navigation.css` over forcing one font on every theme. Any new theme
