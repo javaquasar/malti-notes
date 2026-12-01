@@ -259,10 +259,12 @@
 .theme-switcher select {
   appearance: none;
   border: 0;
-  background: transparent;
+  background: var(--surface-native-menu);
   color: var(--text-primary);
   font: inherit;
   cursor: pointer;
+  /* Size to the selected theme, not the longest option, so new theme names do not widen the header. */
+  field-sizing: content;
 }
 
 [data-cloud-account-host]:empty {

@@ -13,7 +13,7 @@ Page-local CSS and overlapping component classes repeatedly caused missing borde
 2. Theme files own color values. Shared and page CSS consume semantic custom properties instead of declaring direct colors.
 3. Repeated learning surfaces use shared component contracts for cards, framed groups, tables, rules, questions, and translations.
 4. Page-specific CSS may define composition unique to a page, but it must not duplicate shared visual contracts.
-5. Classic, forest, and contrast themes are first-class and must pass automated contrast checks.
+5. Classic, forest, contrast, valletta (light) and valletta-night (dark) themes are first-class and must pass automated contrast checks. Each non-default theme lives in `assets/css/themes/<name>.css` and only defines `[data-theme]` token values; valletta themes may also override typography and radius tokens. Pixel baselines (framed groups, component catalog) currently cover classic, forest and contrast; valletta baselines are added once Linux baselines are generated in CI.
 6. UI component screenshots, framed-group baselines, and full-page visual shards protect the common style system.
 7. Legacy class aliases may remain only as documented migration bridges and should be removed after usage reaches zero.
 

@@ -125,7 +125,7 @@ Each entry below is exact, file-bound and count-bound. CSS selector ownership is
 | assets/data/vocabulary_review_catalog.json | style-payload | 12 | Existing content swatch CSS in vocabulary_review_catalog.json, retained under U10. New or changed non-empty CSS payloads require explicit documentation until structured swatches replace these strings. |
 | assets/data/year4_revision_vocabulary.json | style-payload | 12 | Existing content swatch CSS in year4_revision_vocabulary.json, retained under U10. New or changed non-empty CSS payloads require explicit documentation until structured swatches replace these strings. |
 | assets/css/site.css | stylesheet-import | 13 | Existing stylesheet dependency in site.css. New imports, direct layer loads or custom page styles require an explicit ownership description; the three standard shell links remain mandatory and ordered. |
-| assets/css/theme.css | stylesheet-import | 2 | Existing stylesheet dependency in theme.css. New imports, direct layer loads or custom page styles require an explicit ownership description; the three standard shell links remain mandatory and ordered. |
+| assets/css/theme.css | stylesheet-import | 4 | Theme override stylesheets imported by theme.css: forest, contrast, valletta (light) and valletta-night (dark). Each file only defines [data-theme] token values. New imports, direct layer loads or custom page styles require an explicit ownership description; the three standard shell links remain mandatory and ordered. |
 | conversation_help.html | stylesheet-import | 1 | Existing stylesheet dependency in conversation_help.html. New imports, direct layer loads or custom page styles require an explicit ownership description; the three standard shell links remain mandatory and ordered. |
 | getting_to_know.html | stylesheet-import | 1 | Existing stylesheet dependency in getting_to_know.html. New imports, direct layer loads or custom page styles require an explicit ownership description; the three standard shell links remain mandatory and ordered. |
 | greetings.html | stylesheet-import | 1 | Existing stylesheet dependency in greetings.html. New imports, direct layer loads or custom page styles require an explicit ownership description; the three standard shell links remain mandatory and ordered. |
@@ -827,7 +827,7 @@ Existing DOM/class/style factory implementation in site-header.js. Parsed functi
 
 | Registered element | Count | Signature |
 | --- | ---: | --- |
-| anonymous factory | 1 | `0a339f677be75a29cbf326d9b7706b1dceeeffe2c1c0ada903cef5c332359df3` |
+| anonymous factory | 1 | `b7ddf53858960e35ddb5960755b19a96f1939e340113cdf67958d0fa3bb6d4d0` |
 | renderSearch | 1 | `0bd35383ab1f3ec3a8c228e4dc98fb15326a4cc7b590d7740f697fb00781212b` |
 | anonymous factory | 1 | `2089fd28799c3673daa7831b9990a63e5462fac3d31b82022af3a24c4178bf00` |
 | anonymous factory | 1 | `76fc47cecfc20b07e536fe9e98c77c4e3fe9d500101863716c80edf09adeef80` |
@@ -1637,12 +1637,14 @@ Existing stylesheet dependency in site.css. New imports, direct layer loads or c
 
 ## assets/css/theme.css (stylesheet-import)
 
-Existing stylesheet dependency in theme.css. New imports, direct layer loads or custom page styles require an explicit ownership description; the three standard shell links remain mandatory and ordered.
+Theme override stylesheets imported by theme.css: forest, contrast, valletta (light) and valletta-night (dark). Each file only defines [data-theme] token values. New imports, direct layer loads or custom page styles require an explicit ownership description; the three standard shell links remain mandatory and ordered.
 
 | Registered element | Count | Signature |
 | --- | ---: | --- |
 | @import url("./themes/contrast.css"); | 1 | `bd4004bd05c0d09e898528cc2336eb10910e76103de6e6e679489a853f193be5` |
 | @import url("./themes/forest.css"); | 1 | `ca2d5885b6be44c6bea54c94774073de4318c9eb8b63583103d524cc0db880a3` |
+| @import url("./themes/valletta-night.css"); | 1 | `5dc2c48d5a1e9a7d14f9dcdc40f6c1a33d6b544a87873406e7a6a21a8a78cc45` |
+| @import url("./themes/valletta.css"); | 1 | `15c690de7d2d1f8e5019113fbfae7a5a1ffbb1e6dcad50d6e1b359511be2b389` |
 
 ## conversation_help.html (stylesheet-import)
 

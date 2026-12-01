@@ -44,7 +44,7 @@ CSSOM counts include declarations inside media rules. Surface declarations are b
 
 ## Evidence And Gates
 
-- `npm run ui:runtime:check`: live controls, three themes, desktop/mobile, disclosure/tab changes, focus, save/reload and deliberately broken controls.
+- `npm run ui:runtime:check`: live controls, five themes, desktop/mobile, disclosure/tab changes, focus, save/reload and deliberately broken controls.
 - `npm run visual:components`: per-component captures plus full-page context; optional reviewed same-platform baseline comparison. This does not replace `visual:catalog`.
 - `npm run release:check`: deterministic resource namespace, transitive CSS invalidation, complete offline inventory, rejection of manual version suffixes in published output.
 - `npm run ui:progress:check`: rejects stale counters and undocumented completion. It does not infer migration completion from shrinking line counts.

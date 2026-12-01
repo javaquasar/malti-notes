@@ -83,7 +83,9 @@
   const themes = [
     { value: "classic", label: "Classic" },
     { value: "forest", label: "Forest" },
-    { value: "contrast", label: "Contrast" }
+    { value: "contrast", label: "Contrast" },
+    { value: "valletta", label: "Valletta" },
+    { value: "valletta-night", label: "Valletta Night" }
   ];
   const desktopReviewMedia = window.matchMedia("(min-width: 981px)");
 

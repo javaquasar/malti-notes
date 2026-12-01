@@ -5,7 +5,9 @@ const root = path.resolve(__dirname, "..");
 const themes = [
   { name: "classic", file: "assets/css/theme.css", selector: ':root[data-theme="classic"]' },
   { name: "forest", file: "assets/css/themes/forest.css", selector: ':root[data-theme="forest"]' },
-  { name: "contrast", file: "assets/css/themes/contrast.css", selector: ':root[data-theme="contrast"]' }
+  { name: "contrast", file: "assets/css/themes/contrast.css", selector: ':root[data-theme="contrast"]' },
+  { name: "valletta", file: "assets/css/themes/valletta.css", selector: ':root[data-theme="valletta"]' },
+  { name: "valletta-night", file: "assets/css/themes/valletta-night.css", selector: ':root[data-theme="valletta-night"]' }
 ];
 
 const pairs = [

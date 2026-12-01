@@ -5,7 +5,9 @@ const root = path.resolve(__dirname, "..");
 const allowedColorFiles = new Set([
   "assets/css/theme.css",
   "assets/css/themes/forest.css",
-  "assets/css/themes/contrast.css"
+  "assets/css/themes/contrast.css",
+  "assets/css/themes/valletta.css",
+  "assets/css/themes/valletta-night.css"
 ]);
 
 function normalize(file) {
