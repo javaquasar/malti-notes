@@ -1,5 +1,7 @@
 @import url("./themes/forest.css");
 @import url("./themes/contrast.css");
+@import url("./themes/valletta.css");
+@import url("./themes/valletta-night.css");
 
 :root,
 :root[data-theme="classic"] {
@@ -190,6 +192,7 @@
   --surface-figure: var(--color-surface-panel-muted);
   --surface-figure-media: var(--color-surface-accent-soft);
   --surface-success-highlight: color-mix(in srgb, var(--color-success-soft) 55%, var(--color-white) 45%);
+  --surface-native-menu: transparent;
   --surface-dialog-trigger: color-mix(in srgb, var(--surface-paper) 72%, var(--surface-chip) 28%);
   --surface-dialog-trigger-hover: color-mix(in srgb, var(--surface-paper) 56%, var(--surface-chip) 44%);
   --surface-table-soft: var(--surface-card);

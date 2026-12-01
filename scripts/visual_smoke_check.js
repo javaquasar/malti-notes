@@ -38,6 +38,8 @@ const cssFiles = [
   "assets/css/theme.css",
   "assets/css/themes/forest.css",
   "assets/css/themes/contrast.css",
+  "assets/css/themes/valletta.css",
+  "assets/css/themes/valletta-night.css",
   "assets/css/site.css",
   ...listCssFiles("assets/css/site"),
   "assets/css/pages.css",
@@ -137,11 +139,13 @@ check("theme imports are present", () => {
   const theme = read("assets/css/theme.css");
   assert(theme.includes('@import url("./themes/forest.css");'), "forest import missing");
   assert(theme.includes('@import url("./themes/contrast.css");'), "contrast import missing");
+  assert(theme.includes('@import url("./themes/valletta.css");'), "valletta import missing");
+  assert(theme.includes('@import url("./themes/valletta-night.css");'), "valletta-night import missing");
 });
 
 check("theme switcher knows all themes", () => {
   const js = read("assets/js/site-header.js");
-  ["classic", "forest", "contrast"].forEach((theme) => {
+  ["classic", "forest", "contrast", "valletta", "valletta-night"].forEach((theme) => {
     assert(js.includes(`value: "${theme}"`), `${theme} missing from switcher`);
   });
 });

@@ -31,7 +31,7 @@ async function main(){
     const signature=node=>{const s=getComputedStyle(node);return [s.backgroundColor,s.borderRadius,s.borderTopWidth,s.paddingTop,s.paddingRight,s.fontFamily,s.minHeight];};
     const output=path.join(root,'tmp_numbers_sessions');fs.mkdirSync(output,{recursive:true});
     const axe=fs.readFileSync(require.resolve('axe-core/axe.min.js'),'utf8');await page.addScriptTag({content:axe});
-    for(const theme of ['classic','forest','contrast']){
+    for(const theme of ['classic','forest','contrast','valletta','valletta-night']){
       await page.evaluate(t=>document.documentElement.dataset.theme=t,theme);await catalog.evaluate(t=>document.documentElement.dataset.theme=t,theme);
       assert.deepEqual(await page.locator('[data-number-explorer] .study-input').first().evaluate(signature),await catalog.locator('[data-component="study-fields"] .study-input').first().evaluate(signature),theme+' field contract');
       assert.deepEqual(await bank.first().evaluate(signature),await catalog.locator('.study-token').first().evaluate(signature),theme+' token contract');
@@ -66,7 +66,7 @@ async function main(){
     await page.emulateMedia({media:'screen'});await page.reload();await page.waitForFunction(()=>window.MaltiNumbersExpansion);
     assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('malti_numbers_extended_v1')).results),progress);
     assert.deepEqual(errors,[]);
-    console.log('PASS: shared catalog/page contracts, global token propagation, three themes at 320/390/1440px, accessibility, worksheet PDF and unchanged progress.');
+    console.log('PASS: shared catalog/page contracts, global token propagation, five themes at 320/390/1440px, accessibility, worksheet PDF and unchanged progress.');
   }finally{if(browser)await browser.close();await new Promise(resolve=>server.close(resolve));}
 }
 main().catch(error=>{console.error(error);process.exitCode=1;});
