@@ -14,6 +14,14 @@ Use this folder for extracted theme override files when the theme system grows:
   "lighten" ingredient.
 - future files can define only `[data-theme="name"]` variables.
 
+## Auto theme
+
+The switcher also offers **Auto**. It is not a stylesheet: `site-header.js`
+stores the preference `auto` and resolves it to `valletta` or `valletta-night`
+from `prefers-color-scheme`, updating live when the system scheme changes.
+`<html data-theme>` always holds the resolved theme and
+`<html data-theme-preference>` holds the stored choice.
+
 ## Fonts differ between theme families
 
 Classic, forest and contrast use the serif `--font-body` from `../theme.css`

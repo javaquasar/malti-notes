@@ -61,6 +61,7 @@ const functionalSuites = {
     "verified example banks render without quarantined content",
     "framed content groups keep the shared visual contract",
     "theme choice survives a reload",
+    "auto theme follows the system colour scheme",
     "desktop header keeps one row and pins search controls"
   ],
   "offline-pwa": [

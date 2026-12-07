@@ -1,5 +1,5 @@
 const CACHE_PREFIX = "malti-notes-";
-const CACHE_NAME = `${CACHE_PREFIX}13da66f915f3`;
+const CACHE_NAME = `${CACHE_PREFIX}6f702d6f984a`;
 const CORE_ASSETS = [
     "./",
     "./about_me.html",

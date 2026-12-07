@@ -1971,6 +1971,24 @@ async function main() {
       assert(await page.evaluate(() => document.documentElement.dataset.theme) === "contrast", "Theme dataset was not restored.");
     });
 
+    await runTest(context, "auto theme follows the system colour scheme", async (page) => {
+      await page.emulateMedia({ colorScheme: "light" });
+      await openCleanPage(page, "index.html");
+      const theme = () => page.evaluate(() => document.documentElement.dataset.theme);
+      await page.locator("[data-theme-select]").selectOption("auto");
+      assert(await theme() === "valletta", "Auto did not pick the light Valletta theme for a light system scheme.");
+      await page.emulateMedia({ colorScheme: "dark" });
+      await page.waitForFunction(() => document.documentElement.dataset.theme === "valletta-night");
+      await page.reload({ waitUntil: "networkidle" });
+      assert(await page.locator("[data-theme-select]").inputValue() === "auto", "The Auto choice was not restored after a reload.");
+      assert(await theme() === "valletta-night", "Auto did not restore the dark theme for a dark system scheme.");
+      assert(await page.evaluate(() => document.documentElement.dataset.themePreference) === "auto", "The stored preference is not exposed as auto.");
+      await page.locator("[data-theme-select]").selectOption("classic");
+      await page.emulateMedia({ colorScheme: "light" });
+      assert(await theme() === "classic", "An explicit theme changed with the system scheme.");
+      await page.emulateMedia({ colorScheme: null });
+    });
+
     await runTest(context, "desktop header keeps one row and pins search controls", async (page) => {
       await page.setViewportSize({ width: 1280, height: 900 });
       await openCleanPage(page, "greetings.html");

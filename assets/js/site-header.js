@@ -85,8 +85,11 @@
     { value: "forest", label: "Forest" },
     { value: "contrast", label: "Contrast" },
     { value: "valletta", label: "Valletta" },
-    { value: "valletta-night", label: "Valletta Night" }
+    { value: "valletta-night", label: "Valletta Night" },
+    { value: "auto", label: "Auto" }
   ];
+  // "auto" follows the system light/dark preference with the Valletta pair.
+  const darkSchemeMedia = window.matchMedia("(prefers-color-scheme: dark)");
   const desktopReviewMedia = window.matchMedia("(min-width: 981px)");
 
   const getStoredTheme = () => {
@@ -94,13 +97,22 @@
     return themes.some((theme) => theme.value === stored) ? stored : "classic";
   };
 
+  const resolveTheme = (preference) => {
+    if (preference !== "auto") return preference;
+    return darkSchemeMedia.matches ? "valletta-night" : "valletta";
+  };
+
   const applyTheme = (theme) => {
     const safeTheme = themes.some((item) => item.value === theme) ? theme : "classic";
-    document.documentElement.dataset.theme = safeTheme;
+    document.documentElement.dataset.theme = resolveTheme(safeTheme);
+    document.documentElement.dataset.themePreference = safeTheme;
     storage.setString(THEME_STORAGE_KEY, safeTheme);
   };
 
   applyTheme(getStoredTheme());
+  darkSchemeMedia.addEventListener("change", () => {
+    if (getStoredTheme() === "auto") applyTheme("auto");
+  });
 
   const currentFile = (() => {
     const pathname = window.location.pathname || "";
@@ -385,7 +397,7 @@
   }
 
   if (themeSelect) {
-    themeSelect.value = document.documentElement.dataset.theme || "classic";
+    themeSelect.value = getStoredTheme();
     themeSelect.addEventListener("change", () => {
       applyTheme(themeSelect.value);
     });

@@ -829,7 +829,7 @@ Existing DOM/class/style factory implementation in site-header.js. Parsed functi
 | --- | ---: | --- |
 | anonymous factory | 1 | `de82d38b9c78b2dca4216ce825d536dae52e397d8d8ae63b84fbd9697551e787` |
 | renderSearch | 1 | `0bd35383ab1f3ec3a8c228e4dc98fb15326a4cc7b590d7740f697fb00781212b` |
-| anonymous factory | 1 | `f9617edc9fe18a40bf5e049eccb24dc694041461498fe8c206d8df9495e17b18` |
+| anonymous factory | 1 | `eaea8d87608c3bf0bbf623c806abc1d64d8f4de5ed0239f6f6f8f274f3df2709` |
 | anonymous factory | 1 | `76fc47cecfc20b07e536fe9e98c77c4e3fe9d500101863716c80edf09adeef80` |
 | anonymous factory | 1 | `926e0a412cb952924238bb20051f6f06f78712b493f520e3a9bf3eebeb7070c0` |
 | showUpdate | 1 | `9d63687ae48018606d2a5062f5460ae2f5fdcdada43dd4e30aa555234aa6e53e` |
