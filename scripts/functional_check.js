@@ -1971,6 +1971,46 @@ async function main() {
       assert(await page.evaluate(() => document.documentElement.dataset.theme) === "contrast", "Theme dataset was not restored.");
     });
 
+    await runTest(context, "desktop header keeps one row and pins search controls", async (page) => {
+      await page.setViewportSize({ width: 1280, height: 900 });
+      await openCleanPage(page, "greetings.html");
+      const themes = await page.locator("[data-theme-select] option").evaluateAll((options) => options.map((option) => option.value).filter((value) => value !== "auto"));
+      const rows = [];
+      for (const theme of themes) {
+        await page.locator("[data-theme-select]").selectOption(theme);
+        rows.push(await page.evaluate((name) => {
+          const box = (selector) => document.querySelector(selector).getBoundingClientRect();
+          const brand = box(".site-brand");
+          const panel = box(".site-nav-panel");
+          const nav = box(".site-nav-compact");
+          const switcher = box(".theme-switcher");
+          const search = box(".site-search");
+          return {
+            name,
+            sharesRow: brand.top < nav.bottom && nav.top < brand.bottom,
+            pinnedRight: Math.abs(panel.right - switcher.right) <= 1,
+            searchBeforeSwitcher: search.right <= switcher.left,
+            switcherRight: Math.round(switcher.right),
+            overflow: document.documentElement.scrollWidth > document.documentElement.clientWidth
+          };
+        }, theme));
+      }
+      for (const row of rows) {
+        assert(row.sharesRow, `${row.name}: the site brand and navigation wrapped onto separate rows.`);
+        assert(row.pinnedRight, `${row.name}: the theme switcher is not pinned to the header's right edge.`);
+        assert(row.searchBeforeSwitcher, `${row.name}: search and theme controls overlap.`);
+        assert(!row.overflow, `${row.name}: the desktop header causes horizontal overflow.`);
+      }
+      assert(new Set(rows.map((row) => row.switcherRight)).size === 1, "The theme switcher moves when the theme changes.");
+
+      await page.setViewportSize({ width: 990, height: 800 });
+      const narrow = await page.evaluate(() => ({
+        overflow: document.documentElement.scrollWidth > document.documentElement.clientWidth,
+        toggleHidden: getComputedStyle(document.querySelector(".site-nav-toggle")).display === "none"
+      }));
+      assert(narrow.toggleHidden && !narrow.overflow, "The narrow desktop header overflows or switched to the compact menu.");
+    });
+
     await runTest(context, "progress backup restores cleared data", async (page) => {
       await openCleanPage(page, "review_cards.html");
       const result = await page.evaluate(() => {
