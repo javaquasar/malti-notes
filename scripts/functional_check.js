@@ -194,6 +194,30 @@ async function main() {
       assert(await page.locator("[data-site-map-jumps] .action-link").count() === expected.groups, "Site directory quick jumps are incomplete.");
     });
 
+    await runTest(context, "section menus stay closed until requested", async (page) => {
+      await page.setViewportSize({ width: 1280, height: 900 });
+      await openCleanPage(page, "numbers_calendar_time.html");
+      const desktop = await page.evaluate(() => ({
+        currentGroups: document.querySelectorAll(".site-header .nav-group.is-current-group").length,
+        openGroups: document.querySelectorAll(".site-header .nav-group[open]").length
+      }));
+      assert(desktop.currentGroups === 1, "The current navigation section is not marked.");
+      assert(desktop.openGroups === 0, "A desktop section menu opened by itself and covers the page.");
+      await page.waitForFunction(() => window.MaltiNumbersExpansion);
+      const reference = page.getByRole("group", { name: "Numbers page view", exact: true }).getByRole("button", { name: "Reference", exact: true });
+      await reference.click({ timeout: 5000 });
+      assert(await reference.getAttribute("aria-pressed") === "true", "Page controls under the header are not clickable.");
+
+      await page.setViewportSize({ width: 390, height: 844 });
+      await openCleanPage(page, "greetings.html");
+      assert(await page.locator(".site-header .nav-group[open]").count() === 0, "A compact section menu opened before the Menu button.");
+      await page.locator(".site-nav-toggle").click();
+      const current = page.locator(".nav-group.is-current-group");
+      assert(await current.evaluate((element) => element.open), "The compact menu does not expand the current section.");
+      assert(await current.locator(".nav-menu a.is-current").isVisible(), "The current page link is hidden in the compact menu.");
+      await page.setViewportSize({ width: 1280, height: 900 });
+    });
+
     await runTest(context, "course path saves objectives and quick-check progress", async (page) => {
       await openCleanPage(page, "course_path.html");
       await page.locator('[data-course-level="b1"]:not([hidden])').waitFor();

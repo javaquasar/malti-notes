@@ -183,7 +183,7 @@
       .join("");
 
     return `
-      <details class="nav-group${hasCurrent ?" is-current-group" : ""}"${hasCurrent ? " open" : ""}>
+      <details class="nav-group${hasCurrent ?" is-current-group" : ""}">
         <summary>${label}</summary>
         <div class="nav-menu">
           ${itemsHtml}
@@ -378,6 +378,9 @@
       const next = !header.classList.contains("nav-open");
       header.classList.toggle("nav-open", next);
       toggle.setAttribute("aria-expanded", String(next));
+      // The compact menu expands the current section; desktop dropdowns stay closed until asked for.
+      const currentGroup = header.querySelector(".nav-group.is-current-group");
+      if (next && currentGroup) currentGroup.open = true;
     });
   }
 

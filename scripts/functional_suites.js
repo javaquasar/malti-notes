@@ -2,7 +2,8 @@ const functionalSuites = {
   "navigation-search": [
     "site search opens the matching page",
     "site search finds and reveals learning content",
-    "site directory is generated from the shared map"
+    "site directory is generated from the shared map",
+    "section menus stay closed until requested"
   ],
   course: [
     "course path saves objectives and quick-check progress",
