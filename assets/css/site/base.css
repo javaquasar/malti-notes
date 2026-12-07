@@ -224,6 +224,21 @@ h3 { font-size: 1.08rem; }
 
 .sidebar a:hover { border-bottom-color: var(--accent); }
 
+.sidebar a.is-active {
+  color: var(--text-brand);
+  border-bottom-color: var(--accent);
+}
+
+@media (min-width: 981px) {
+  /* Long contents lists scroll inside the sticky sidebar and leave room below it
+     for the Review shortcut, which is aligned to the bottom edge of the sidebar. */
+  .sidebar {
+    max-height: calc(100vh - 7rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+}
+
 .mini {
   font-size: 0.93rem;
   color: var(--text-muted);

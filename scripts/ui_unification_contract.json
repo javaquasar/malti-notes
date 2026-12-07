@@ -2405,7 +2405,7 @@
     {
       "kind": "script-factory",
       "file": "assets/js/site-header.js",
-      "description": "Existing DOM/class/style factory implementation in site-header.js. Parsed function signatures are frozen for review, including geometry and legacy surfaces; registration is not a claim that legacy debt is resolved.",
+      "description": "Existing DOM/class/style factory implementation in site-header.js. Parsed function signatures are frozen for review, including geometry and legacy surfaces; registration is not a claim that legacy debt is resolved. The sidebar contents scrollspy only toggles the shared is-active class and aria-current on existing links.",
       "entries": [
         {
           "label": "anonymous factory",
@@ -2419,7 +2419,7 @@
         },
         {
           "label": "anonymous factory",
-          "signature": "bb09b699f0467d01b3ace479b989702dc1a1db77b4b83362b8e66b051b4f4606",
+          "signature": "1354df574c869c71329abcd5e81885456467bc33be20cc7559641955e316ca46",
           "count": 1
         },
         {
@@ -2439,7 +2439,7 @@
         },
         {
           "label": "ensureReviewFab",
-          "signature": "b612f7abe71f8683ebf9b50427f6203b100064e23afdd0c3e90976353241ae2b",
+          "signature": "1070d11b28bd0d242b3c5adcf977eea18330307873d6d4cdd5a1692ecc5a239b",
           "count": 1
         },
         {
@@ -2460,6 +2460,11 @@
         {
           "label": "anonymous factory",
           "signature": "eb8a52ef5e37fdd03e738f4460313fd33cd6ee1d961bc8378e03ef45a2b66814",
+          "count": 1
+        },
+        {
+          "label": "anonymous factory",
+          "signature": "b7f9a76ac9747d61757d07ed32203a0c3f9a692599c9ebc286470fdcde4b417d",
           "count": 1
         }
       ]
@@ -2966,7 +2971,7 @@
     {
       "kind": "shared-selector",
       "file": "assets/css/site/base.css",
-      "description": "Registered shared surface owner: base.css. Selectors remain centralized here; adding or moving a surface requires a described component/ownership change. It also owns the zero-specificity :focus-visible ring for interactive elements; component focus styles override it.",
+      "description": "Registered shared surface owner: base.css. Selectors remain centralized here; adding or moving a surface requires a described component/ownership change. It also owns the zero-specificity :focus-visible ring for interactive elements; component focus styles override it. The .sidebar a.is-active state marks the contents link of the section being read.",
       "entries": [
         {
           "label": "body",
@@ -3086,6 +3091,11 @@
         {
           "label": ":where(a[href], button, summary, select, input, textarea, [tabindex]:not([tabindex=\"-1\"])):focus-visible",
           "signature": "259d1dfe665d7e32e9e4ffbaecf6cd248ebff4e86edc2a9e62bb3180acc256bc",
+          "count": 1
+        },
+        {
+          "label": ".sidebar a.is-active",
+          "signature": "94d1096fe7a3e3a5c631637c30b383fe9e39326972f9d3affd2c47ab74b2b2c1",
           "count": 1
         }
       ]

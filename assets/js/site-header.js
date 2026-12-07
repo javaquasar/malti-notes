@@ -526,10 +526,16 @@
         countFull.textContent = `${stats.total} saved`;
         countShort.textContent = String(stats.total);
       } else {
-        count.hidden = true;
-        countFull.textContent = "";
+        // With nothing saved yet, explain how cards get here when there is room (desktop sidebar).
+        const roomy = fab.classList.contains("is-sidebar-aligned");
+        count.hidden = !roomy;
+        countFull.textContent = roomy ? "Bookmark to add" : "";
         countShort.textContent = "";
       }
+      if (stats.due > 0) fab.setAttribute("aria-label", `Open review cards, ${stats.due} due`);
+      else if (stats.total > 0) fab.setAttribute("aria-label", `Open review cards, ${stats.total} saved`);
+      else fab.setAttribute("aria-label", "Open review cards; bookmark words and examples to add them");
+      fab.title = stats.total > 0 ? "" : "Bookmark words and examples on this page to review them later";
     }
   };
 
@@ -581,12 +587,52 @@
     }
   });
 
+  // Highlight the sidebar contents link of the section being read.
+  const sectionLinks = Array.from(document.querySelectorAll('.sidebar a[href^="#"]'))
+    .map((link) => ({ link, target: document.getElementById(decodeURIComponent(link.hash.slice(1))) }))
+    .filter((item) => item.target);
+  let sectionFrame = 0;
+  const updateCurrentSection = () => {
+    sectionFrame = 0;
+    const threshold = window.innerHeight * 0.3;
+    let active = null;
+    sectionLinks.forEach((item) => {
+      // Pages that filter their sections hide both the section and its contents link.
+      if (!item.link.getClientRects().length || !item.target.getClientRects().length) return;
+      const top = item.target.getBoundingClientRect().top;
+      if (top <= threshold && (!active || top > active.top)) active = { item, top };
+    });
+    sectionLinks.forEach((item) => {
+      const isActive = active?.item === item;
+      item.link.classList.toggle("is-active", isActive);
+      if (isActive) item.link.setAttribute("aria-current", "location");
+      else item.link.removeAttribute("aria-current");
+    });
+    const sidebar = active?.item.link.closest(".sidebar");
+    if (sidebar && sidebar.scrollHeight > sidebar.clientHeight) {
+      const linkBox = active.item.link.getBoundingClientRect();
+      const sidebarBox = sidebar.getBoundingClientRect();
+      if (linkBox.top < sidebarBox.top || linkBox.bottom > sidebarBox.bottom) {
+        sidebar.scrollTop += linkBox.top - sidebarBox.top - sidebar.clientHeight / 2;
+      }
+    }
+  };
+  if (sectionLinks.length) {
+    updateCurrentSection();
+    window.addEventListener("scroll", () => {
+      if (!sectionFrame) sectionFrame = window.requestAnimationFrame(updateCurrentSection);
+    }, { passive: true });
+    window.addEventListener("hashchange", updateCurrentSection);
+  }
+
   ensureReviewFab();
   window.addEventListener("storage", ensureReviewFab);
   window.addEventListener("focus", ensureReviewFab);
   desktopReviewMedia.addEventListener("change", ensureReviewFab);
   window.addEventListener("resize", ensureReviewFab);
   window.addEventListener("scroll", ensureReviewFab, { passive: true });
+  // Late layout shifts (fonts, generated content) move the sidebar after the first placement.
+  if ("ResizeObserver" in window) new ResizeObserver(() => ensureReviewFab()).observe(document.body);
   document.addEventListener("visibilitychange", () => {
     if (document.visibilityState === "visible") {
       ensureReviewFab();

@@ -2086,6 +2086,62 @@ async function main() {
       assert(new Set(snapshots.map((snapshot) => snapshot.layout)).size === 1, "Header navigation items move when the theme changes.");
     });
 
+    await runTest(context, "sidebar highlights the current section and the review shortcut explains itself", async (page) => {
+      await page.setViewportSize({ width: 1280, height: 800 });
+      await openCleanPage(page, "numbers_calendar_time.html");
+      const fab = page.locator(".review-fab");
+      await fab.waitFor();
+      assert((await fab.locator(".review-fab__count-full").textContent()).trim() === "Bookmark to add", "The empty Review shortcut does not explain how to add cards.");
+      assert(/bookmark/i.test(await fab.getAttribute("aria-label")), "The empty Review shortcut has no accessible hint.");
+
+      const measure = () => page.evaluate(() => {
+        const sidebar = document.querySelector(".sidebar").getBoundingClientRect();
+        const shortcut = document.querySelector(".review-fab").getBoundingClientRect();
+        return { sidebarBottom: Math.round(sidebar.bottom), fabTop: Math.round(shortcut.top), fabBottom: Math.round(shortcut.bottom), viewport: window.innerHeight };
+      });
+      await page.waitForLoadState("load");
+      const atTop = await measure();
+      assert(Math.abs(atTop.fabTop - atTop.sidebarBottom - 14) <= 2, `The Review shortcut is not attached to the sidebar after load (${JSON.stringify(atTop)}).`);
+      await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight / 2));
+      await page.waitForTimeout(150);
+      const reading = await measure();
+      assert(reading.sidebarBottom <= reading.viewport && reading.fabBottom <= reading.viewport, `The sidebar or Review shortcut runs below the viewport while reading (${JSON.stringify(reading)}).`);
+
+      await openCleanPage(page, "greetings.html");
+      await page.evaluate(() => {
+        const links = [...document.querySelectorAll('.sidebar a[href^="#"]')].filter((link) => link.getClientRects().length);
+        const link = links[Math.floor(links.length / 2)];
+        document.getElementById(decodeURIComponent(link.hash.slice(1))).scrollIntoView({ block: "start" });
+      });
+      await page.waitForTimeout(200);
+      const active = await page.evaluate(() => {
+        const threshold = window.innerHeight * 0.3;
+        const tops = [...document.querySelectorAll('.sidebar a[href^="#"]')]
+          .filter((link) => link.getClientRects().length)
+          .map((link) => ({ link, top: document.getElementById(decodeURIComponent(link.hash.slice(1)))?.getBoundingClientRect().top }))
+          .filter((item) => item.top !== undefined && item.top <= threshold);
+        const expected = tops.sort((a, b) => b.top - a.top)[0]?.link;
+        const current = [...document.querySelectorAll(".sidebar a.is-active")];
+        const sidebar = document.querySelector(".sidebar").getBoundingClientRect();
+        const box = current[0]?.getBoundingClientRect();
+        return {
+          count: current.length,
+          matches: Boolean(expected) && current[0] === expected && expected.getAttribute("aria-current") === "location",
+          visible: Boolean(box) && box.top >= sidebar.top - 1 && box.bottom <= sidebar.bottom + 1
+        };
+      });
+      assert(active.count === 1, `Expected one highlighted sidebar link, found ${active.count}.`);
+      assert(active.matches, "The highlighted sidebar link is not the section being read.");
+      assert(active.visible, "The highlighted sidebar link is scrolled out of the sidebar.");
+
+      await page.evaluate(() => {
+        window.MaltiReviewStore.addCustomWord({ maltese: "kelma tat-test", english: "test word", topic: "Functional test" });
+        window.dispatchEvent(new Event("focus"));
+      });
+      await page.waitForFunction(() => /^1 (due|saved)$/.test(document.querySelector(".review-fab__count-full").textContent.trim()), null, { timeout: 3000 });
+      assert(/1 (due|saved)/.test(await fab.getAttribute("aria-label")), "The Review shortcut label does not count the saved card.");
+    });
+
     await runTest(context, "progress backup restores cleared data", async (page) => {
       await openCleanPage(page, "review_cards.html");
       const result = await page.evaluate(() => {

@@ -64,7 +64,8 @@ const functionalSuites = {
     "auto theme follows the system colour scheme",
     "desktop header keeps one row and pins search controls",
     "keyboard focus stays visible and reduced motion is respected",
-    "site chrome keeps one font across themes"
+    "site chrome keeps one font across themes",
+    "sidebar highlights the current section and the review shortcut explains itself"
   ],
   "offline-pwa": [
     "offline application assets are registered",

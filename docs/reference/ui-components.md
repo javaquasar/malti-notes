@@ -301,6 +301,13 @@ specificity, so a component may refine its focus style but must never remove it.
 scrolling; scripts that call `scrollIntoView` pass `behavior: "auto"` in that
 case.
 
+The page `.sidebar` contents list is a scrollspy: `site-header.js` gives the
+link of the section being read the shared `.sidebar a.is-active` state and
+`aria-current="location"`, skipping sections a page has hidden. On desktop the
+sidebar scrolls inside its own `max-height`, so the Review shortcut aligned
+below it stays on screen; with no saved cards that shortcut reads
+"Bookmark to add".
+
 Use existing spacing, surface, border and text tokens. Page CSS may arrange
 columns, position review controls or size a number diagram. It must not recreate
 the input, card, disclosure or button surface. Retained `numbers-*` classes may
