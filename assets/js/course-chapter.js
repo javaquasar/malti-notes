@@ -238,7 +238,7 @@
         ? document.querySelector("[data-course-diagnostic]")
         : document.querySelector(`[data-course-checkpoint-set="${selectedSet?.id}"]`);
       if (target instanceof HTMLDetailsElement) target.open = true;
-      target?.scrollIntoView({ behavior: "smooth", block: "start" });
+      target?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
     };
   };
 

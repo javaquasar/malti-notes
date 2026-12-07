@@ -442,7 +442,7 @@
           if (parent.tagName === "DETAILS") parent.open = true;
         }
         target.classList.add("is-search-target");
-        target.scrollIntoView({ block: "center", behavior: "smooth" });
+        target.scrollIntoView({ block: "center", behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
         if (!target.hasAttribute("tabindex")) target.setAttribute("tabindex", "-1");
         target.focus({ preventScroll: true });
         return;

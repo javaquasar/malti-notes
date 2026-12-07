@@ -294,6 +294,13 @@ The principal study tokens are `--control-height`, `--control-token-height`,
 word tokens. Change the central token when changing the shared design; do not
 redeclare it on one topic page.
 
+Two global accessibility rules live in `assets/css/site/base.css`. Every
+interactive element gets a 2px `--text-brand` `:focus-visible` ring with zero
+specificity, so a component may refine its focus style but must never remove it.
+`prefers-reduced-motion: reduce` collapses transitions, animations and smooth
+scrolling; scripts that call `scrollIntoView` pass `behavior: "auto"` in that
+case.
+
 Use existing spacing, surface, border and text tokens. Page CSS may arrange
 columns, position review controls or size a number diagram. It must not recreate
 the input, card, disclosure or button surface. Retained `numbers-*` classes may

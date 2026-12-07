@@ -2029,6 +2029,37 @@ async function main() {
       assert(narrow.toggleHidden && !narrow.overflow, "The narrow desktop header overflows or switched to the compact menu.");
     });
 
+    await runTest(context, "keyboard focus stays visible and reduced motion is respected", async (page) => {
+      await page.setViewportSize({ width: 1280, height: 900 });
+      for (const pageName of ["greetings.html", "memory_game.html", "numbers_calendar_time.html"]) {
+        await openCleanPage(page, pageName);
+        const hidden = [];
+        for (let step = 0; step < 18; step += 1) {
+          await page.keyboard.press("Tab");
+          const focus = await page.evaluate(() => {
+            const element = document.activeElement;
+            if (!element || element === document.body) return null;
+            const style = getComputedStyle(element);
+            const outline = style.outlineStyle !== "none" && parseFloat(style.outlineWidth) > 0;
+            const ring = style.boxShadow && style.boxShadow !== "none";
+            return { label: `${element.tagName.toLowerCase()}.${element.className || ""} ${element.textContent.trim().slice(0, 30)}`, visible: outline || ring };
+          });
+          if (focus && !focus.visible) hidden.push(focus.label);
+        }
+        assert(hidden.length === 0, `${pageName}: keyboard focus is invisible on ${hidden.slice(0, 3).join(" | ")}`);
+      }
+
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      await openCleanPage(page, "greetings.html");
+      const durations = await page.evaluate(() => [".site-nav-compact .nav-link", ".site-nav-compact summary", ".toggle-chip"]
+        .map((selector) => document.querySelector(selector))
+        .filter(Boolean)
+        .map((element) => Math.max(...getComputedStyle(element).transitionDuration.split(",").map((value) => parseFloat(value) || 0))));
+      assert(durations.length >= 2 && durations.every((duration) => duration < 0.001), "Transitions still run with reduced motion enabled.");
+      assert(await page.evaluate(() => getComputedStyle(document.documentElement).scrollBehavior) === "auto", "Smooth scrolling is still on with reduced motion enabled.");
+      await page.emulateMedia({ reducedMotion: null });
+    });
+
     await runTest(context, "progress backup restores cleared data", async (page) => {
       await openCleanPage(page, "review_cards.html");
       const result = await page.evaluate(() => {

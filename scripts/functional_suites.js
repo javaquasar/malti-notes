@@ -62,7 +62,8 @@ const functionalSuites = {
     "framed content groups keep the shared visual contract",
     "theme choice survives a reload",
     "auto theme follows the system colour scheme",
-    "desktop header keeps one row and pins search controls"
+    "desktop header keeps one row and pins search controls",
+    "keyboard focus stays visible and reduced motion is respected"
   ],
   "offline-pwa": [
     "offline application assets are registered",
