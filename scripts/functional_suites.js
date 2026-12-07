@@ -63,7 +63,8 @@ const functionalSuites = {
     "theme choice survives a reload",
     "auto theme follows the system colour scheme",
     "desktop header keeps one row and pins search controls",
-    "keyboard focus stays visible and reduced motion is respected"
+    "keyboard focus stays visible and reduced motion is respected",
+    "site chrome keeps one font across themes"
   ],
   "offline-pwa": [
     "offline application assets are registered",

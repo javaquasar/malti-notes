@@ -22,28 +22,32 @@ from `prefers-color-scheme`, updating live when the system scheme changes.
 `<html data-theme>` always holds the resolved theme and
 `<html data-theme-preference>` holds the stored choice.
 
-## Fonts differ between theme families
+## Font tokens
 
-Classic, forest and contrast use the serif `--font-body` from `../theme.css`
-(Georgia). Valletta and valletta-night override it with a system sans-serif
-stack (Segoe UI Variable / system-ui). Sans-serif text is narrower, so switching
-between the two families visibly shifts the site header: on a desktop width the
-navigation menu shrinks by about 48px, and the search field and theme switcher,
-which follow the menu instead of being pinned to the right edge, move left by
-about 50px. Header height does not change, and themes within the same font
-family keep identical positions.
+Three tokens in `../theme.css` control typography:
+
+- `--font-body` - reading text. Classic, forest and contrast use Georgia;
+  valletta and valletta-night override it with a system sans-serif stack.
+- `--font-heading` - `h1`-`h3`. It defaults to `var(--font-body)`, so a theme
+  can give headings their own face without touching body text.
+- `--font-ui` - the site chrome: header, navigation, search and theme switcher.
+  It is the same system sans-serif stack in every theme.
+
+Because the header always uses `--font-ui`, switching between serif and
+sans-serif themes no longer moves the navigation. On desktop widths the header
+also keeps the brand and navigation on one row with search and the theme
+switcher pinned to the right edge (`../site/navigation.css`), so the right-hand
+controls stay put whatever the font metrics.
 
 The theme select uses `field-sizing: content`, so its width follows the selected
-theme name instead of the longest option. Without it, adding "Valletta Night"
-widened the switcher enough to wrap the header onto a second row on Linux
-(DejaVu fonts) at 1280px in every theme. Long theme names still matter: with
-valletta-night selected on Linux the header wraps to two rows. Browsers without
-`field-sizing` support (Firefox, Safari) size the select to the longest option.
+theme name instead of the longest option. Browsers without `field-sizing`
+support (Firefox, Safari) size the select to the longest option.
 
-This is expected, not a layout bug. If the shift becomes a problem, prefer
-pinning the search field and theme switcher to the right edge in
-`../site/navigation.css` over forcing one font on every theme. Any new theme
-that changes `--font-body` will produce the same kind of shift.
+## Pixel baselines
+
+The component catalog and framed-group checks capture all five themes.
+Linux baselines must come from CI screenshots (the `component-visual-artifacts`
+artifact of the workflow run), never from another operating system.
 
 Keep shared semantic tokens in `../theme.css`; keep only per-theme values here.
 A new theme must also be registered in the switcher (`assets/js/site-header.js`),

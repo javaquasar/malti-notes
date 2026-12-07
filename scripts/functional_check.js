@@ -2060,6 +2060,32 @@ async function main() {
       await page.emulateMedia({ reducedMotion: null });
     });
 
+    await runTest(context, "site chrome keeps one font across themes", async (page) => {
+      await page.setViewportSize({ width: 1280, height: 900 });
+      await openCleanPage(page, "greetings.html");
+      const themes = await page.locator("[data-theme-select] option").evaluateAll((options) => options.map((option) => option.value).filter((value) => value !== "auto"));
+      const snapshots = [];
+      for (const theme of themes) {
+        await page.locator("[data-theme-select]").selectOption(theme);
+        snapshots.push(await page.evaluate((name) => {
+          const root = getComputedStyle(document.documentElement);
+          const header = document.querySelector(".site-header");
+          return {
+            name,
+            usesUiFont: getComputedStyle(header).fontFamily === root.getPropertyValue("--font-ui").trim(),
+            headingFont: getComputedStyle(document.querySelector("h1")).fontFamily === root.getPropertyValue("--font-heading").trim(),
+            layout: [...header.querySelectorAll(".site-brand, .site-nav-compact > .nav-link, .site-nav-compact summary")]
+              .map((element) => Math.round(element.getBoundingClientRect().left)).join(",")
+          };
+        }, theme));
+      }
+      for (const snapshot of snapshots) {
+        assert(snapshot.usesUiFont, `${snapshot.name}: the site header does not use --font-ui.`);
+        assert(snapshot.headingFont, `${snapshot.name}: headings do not use --font-heading.`);
+      }
+      assert(new Set(snapshots.map((snapshot) => snapshot.layout)).size === 1, "Header navigation items move when the theme changes.");
+    });
+
     await runTest(context, "progress backup restores cleared data", async (page) => {
       await openCleanPage(page, "review_cards.html");
       const result = await page.evaluate(() => {
