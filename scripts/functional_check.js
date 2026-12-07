@@ -194,6 +194,30 @@ async function main() {
       assert(await page.locator("[data-site-map-jumps] .action-link").count() === expected.groups, "Site directory quick jumps are incomplete.");
     });
 
+    await runTest(context, "section menus stay closed until requested", async (page) => {
+      await page.setViewportSize({ width: 1280, height: 900 });
+      await openCleanPage(page, "numbers_calendar_time.html");
+      const desktop = await page.evaluate(() => ({
+        currentGroups: document.querySelectorAll(".site-header .nav-group.is-current-group").length,
+        openGroups: document.querySelectorAll(".site-header .nav-group[open]").length
+      }));
+      assert(desktop.currentGroups === 1, "The current navigation section is not marked.");
+      assert(desktop.openGroups === 0, "A desktop section menu opened by itself and covers the page.");
+      await page.waitForFunction(() => window.MaltiNumbersExpansion);
+      const reference = page.getByRole("group", { name: "Numbers page view", exact: true }).getByRole("button", { name: "Reference", exact: true });
+      await reference.click({ timeout: 5000 });
+      assert(await reference.getAttribute("aria-pressed") === "true", "Page controls under the header are not clickable.");
+
+      await page.setViewportSize({ width: 390, height: 844 });
+      await openCleanPage(page, "greetings.html");
+      assert(await page.locator(".site-header .nav-group[open]").count() === 0, "A compact section menu opened before the Menu button.");
+      await page.locator(".site-nav-toggle").click();
+      const current = page.locator(".nav-group.is-current-group");
+      assert(await current.evaluate((element) => element.open), "The compact menu does not expand the current section.");
+      assert(await current.locator(".nav-menu a.is-current").isVisible(), "The current page link is hidden in the compact menu.");
+      await page.setViewportSize({ width: 1280, height: 900 });
+    });
+
     await runTest(context, "course path saves objectives and quick-check progress", async (page) => {
       await openCleanPage(page, "course_path.html");
       await page.locator('[data-course-level="b1"]:not([hidden])').waitFor();
@@ -1945,6 +1969,177 @@ async function main() {
       await page.reload({ waitUntil: "networkidle" });
       assert(await page.locator("[data-theme-select]").inputValue() === "contrast", "Theme selector was not restored.");
       assert(await page.evaluate(() => document.documentElement.dataset.theme) === "contrast", "Theme dataset was not restored.");
+    });
+
+    await runTest(context, "auto theme follows the system colour scheme", async (page) => {
+      await page.emulateMedia({ colorScheme: "light" });
+      await openCleanPage(page, "index.html");
+      const theme = () => page.evaluate(() => document.documentElement.dataset.theme);
+      await page.locator("[data-theme-select]").selectOption("auto");
+      assert(await theme() === "valletta", "Auto did not pick the light Valletta theme for a light system scheme.");
+      await page.emulateMedia({ colorScheme: "dark" });
+      await page.waitForFunction(() => document.documentElement.dataset.theme === "valletta-night");
+      await page.reload({ waitUntil: "networkidle" });
+      assert(await page.locator("[data-theme-select]").inputValue() === "auto", "The Auto choice was not restored after a reload.");
+      assert(await theme() === "valletta-night", "Auto did not restore the dark theme for a dark system scheme.");
+      assert(await page.evaluate(() => document.documentElement.dataset.themePreference) === "auto", "The stored preference is not exposed as auto.");
+      await page.locator("[data-theme-select]").selectOption("classic");
+      await page.emulateMedia({ colorScheme: "light" });
+      assert(await theme() === "classic", "An explicit theme changed with the system scheme.");
+      await page.emulateMedia({ colorScheme: null });
+    });
+
+    await runTest(context, "desktop header keeps one row and pins search controls", async (page) => {
+      await page.setViewportSize({ width: 1280, height: 900 });
+      await openCleanPage(page, "greetings.html");
+      const themes = await page.locator("[data-theme-select] option").evaluateAll((options) => options.map((option) => option.value).filter((value) => value !== "auto"));
+      const rows = [];
+      for (const theme of themes) {
+        await page.locator("[data-theme-select]").selectOption(theme);
+        rows.push(await page.evaluate((name) => {
+          const box = (selector) => document.querySelector(selector).getBoundingClientRect();
+          const brand = box(".site-brand");
+          const panel = box(".site-nav-panel");
+          const nav = box(".site-nav-compact");
+          const switcher = box(".theme-switcher");
+          const search = box(".site-search");
+          return {
+            name,
+            sharesRow: brand.top < nav.bottom && nav.top < brand.bottom,
+            pinnedRight: Math.abs(panel.right - switcher.right) <= 1,
+            searchBeforeSwitcher: search.right <= switcher.left,
+            switcherRight: Math.round(switcher.right),
+            overflow: document.documentElement.scrollWidth > document.documentElement.clientWidth
+          };
+        }, theme));
+      }
+      for (const row of rows) {
+        assert(row.sharesRow, `${row.name}: the site brand and navigation wrapped onto separate rows.`);
+        assert(row.pinnedRight, `${row.name}: the theme switcher is not pinned to the header's right edge.`);
+        assert(row.searchBeforeSwitcher, `${row.name}: search and theme controls overlap.`);
+        assert(!row.overflow, `${row.name}: the desktop header causes horizontal overflow.`);
+      }
+      assert(new Set(rows.map((row) => row.switcherRight)).size === 1, "The theme switcher moves when the theme changes.");
+
+      await page.setViewportSize({ width: 990, height: 800 });
+      const narrow = await page.evaluate(() => ({
+        overflow: document.documentElement.scrollWidth > document.documentElement.clientWidth,
+        toggleHidden: getComputedStyle(document.querySelector(".site-nav-toggle")).display === "none"
+      }));
+      assert(narrow.toggleHidden && !narrow.overflow, "The narrow desktop header overflows or switched to the compact menu.");
+    });
+
+    await runTest(context, "keyboard focus stays visible and reduced motion is respected", async (page) => {
+      await page.setViewportSize({ width: 1280, height: 900 });
+      for (const pageName of ["greetings.html", "memory_game.html", "numbers_calendar_time.html"]) {
+        await openCleanPage(page, pageName);
+        const hidden = [];
+        for (let step = 0; step < 18; step += 1) {
+          await page.keyboard.press("Tab");
+          const focus = await page.evaluate(() => {
+            const element = document.activeElement;
+            if (!element || element === document.body) return null;
+            const style = getComputedStyle(element);
+            const outline = style.outlineStyle !== "none" && parseFloat(style.outlineWidth) > 0;
+            const ring = style.boxShadow && style.boxShadow !== "none";
+            return { label: `${element.tagName.toLowerCase()}.${element.className || ""} ${element.textContent.trim().slice(0, 30)}`, visible: outline || ring };
+          });
+          if (focus && !focus.visible) hidden.push(focus.label);
+        }
+        assert(hidden.length === 0, `${pageName}: keyboard focus is invisible on ${hidden.slice(0, 3).join(" | ")}`);
+      }
+
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      await openCleanPage(page, "greetings.html");
+      const durations = await page.evaluate(() => [".site-nav-compact .nav-link", ".site-nav-compact summary", ".toggle-chip"]
+        .map((selector) => document.querySelector(selector))
+        .filter(Boolean)
+        .map((element) => Math.max(...getComputedStyle(element).transitionDuration.split(",").map((value) => parseFloat(value) || 0))));
+      assert(durations.length >= 2 && durations.every((duration) => duration < 0.001), "Transitions still run with reduced motion enabled.");
+      assert(await page.evaluate(() => getComputedStyle(document.documentElement).scrollBehavior) === "auto", "Smooth scrolling is still on with reduced motion enabled.");
+      await page.emulateMedia({ reducedMotion: null });
+    });
+
+    await runTest(context, "site chrome keeps one font across themes", async (page) => {
+      await page.setViewportSize({ width: 1280, height: 900 });
+      await openCleanPage(page, "greetings.html");
+      const themes = await page.locator("[data-theme-select] option").evaluateAll((options) => options.map((option) => option.value).filter((value) => value !== "auto"));
+      const snapshots = [];
+      for (const theme of themes) {
+        await page.locator("[data-theme-select]").selectOption(theme);
+        snapshots.push(await page.evaluate((name) => {
+          const root = getComputedStyle(document.documentElement);
+          const header = document.querySelector(".site-header");
+          return {
+            name,
+            usesUiFont: getComputedStyle(header).fontFamily === root.getPropertyValue("--font-ui").trim(),
+            headingFont: getComputedStyle(document.querySelector("h1")).fontFamily === root.getPropertyValue("--font-heading").trim(),
+            layout: [...header.querySelectorAll(".site-brand, .site-nav-compact > .nav-link, .site-nav-compact summary")]
+              .map((element) => Math.round(element.getBoundingClientRect().left)).join(",")
+          };
+        }, theme));
+      }
+      for (const snapshot of snapshots) {
+        assert(snapshot.usesUiFont, `${snapshot.name}: the site header does not use --font-ui.`);
+        assert(snapshot.headingFont, `${snapshot.name}: headings do not use --font-heading.`);
+      }
+      assert(new Set(snapshots.map((snapshot) => snapshot.layout)).size === 1, "Header navigation items move when the theme changes.");
+    });
+
+    await runTest(context, "sidebar highlights the current section and the review shortcut explains itself", async (page) => {
+      await page.setViewportSize({ width: 1280, height: 800 });
+      await openCleanPage(page, "numbers_calendar_time.html");
+      const fab = page.locator(".review-fab");
+      await fab.waitFor();
+      assert((await fab.locator(".review-fab__count-full").textContent()).trim() === "Bookmark to add", "The empty Review shortcut does not explain how to add cards.");
+      assert(/bookmark/i.test(await fab.getAttribute("aria-label")), "The empty Review shortcut has no accessible hint.");
+
+      const measure = () => page.evaluate(() => {
+        const sidebar = document.querySelector(".sidebar").getBoundingClientRect();
+        const shortcut = document.querySelector(".review-fab").getBoundingClientRect();
+        return { sidebarBottom: Math.round(sidebar.bottom), fabTop: Math.round(shortcut.top), fabBottom: Math.round(shortcut.bottom), viewport: window.innerHeight };
+      });
+      await page.waitForLoadState("load");
+      const atTop = await measure();
+      assert(Math.abs(atTop.fabTop - atTop.sidebarBottom - 14) <= 2, `The Review shortcut is not attached to the sidebar after load (${JSON.stringify(atTop)}).`);
+      await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight / 2));
+      await page.waitForTimeout(150);
+      const reading = await measure();
+      assert(reading.sidebarBottom <= reading.viewport && reading.fabBottom <= reading.viewport, `The sidebar or Review shortcut runs below the viewport while reading (${JSON.stringify(reading)}).`);
+
+      await openCleanPage(page, "greetings.html");
+      await page.evaluate(() => {
+        const links = [...document.querySelectorAll('.sidebar a[href^="#"]')].filter((link) => link.getClientRects().length);
+        const link = links[Math.floor(links.length / 2)];
+        document.getElementById(decodeURIComponent(link.hash.slice(1))).scrollIntoView({ block: "start" });
+      });
+      await page.waitForTimeout(200);
+      const active = await page.evaluate(() => {
+        const threshold = window.innerHeight * 0.3;
+        const tops = [...document.querySelectorAll('.sidebar a[href^="#"]')]
+          .filter((link) => link.getClientRects().length)
+          .map((link) => ({ link, top: document.getElementById(decodeURIComponent(link.hash.slice(1)))?.getBoundingClientRect().top }))
+          .filter((item) => item.top !== undefined && item.top <= threshold);
+        const expected = tops.sort((a, b) => b.top - a.top)[0]?.link;
+        const current = [...document.querySelectorAll(".sidebar a.is-active")];
+        const sidebar = document.querySelector(".sidebar").getBoundingClientRect();
+        const box = current[0]?.getBoundingClientRect();
+        return {
+          count: current.length,
+          matches: Boolean(expected) && current[0] === expected && expected.getAttribute("aria-current") === "location",
+          visible: Boolean(box) && box.top >= sidebar.top - 1 && box.bottom <= sidebar.bottom + 1
+        };
+      });
+      assert(active.count === 1, `Expected one highlighted sidebar link, found ${active.count}.`);
+      assert(active.matches, "The highlighted sidebar link is not the section being read.");
+      assert(active.visible, "The highlighted sidebar link is scrolled out of the sidebar.");
+
+      await page.evaluate(() => {
+        window.MaltiReviewStore.addCustomWord({ maltese: "kelma tat-test", english: "test word", topic: "Functional test" });
+        window.dispatchEvent(new Event("focus"));
+      });
+      await page.waitForFunction(() => /^1 (due|saved)$/.test(document.querySelector(".review-fab__count-full").textContent.trim()), null, { timeout: 3000 });
+      assert(/1 (due|saved)/.test(await fab.getAttribute("aria-label")), "The Review shortcut label does not count the saved card.");
     });
 
     await runTest(context, "progress backup restores cleared data", async (page) => {

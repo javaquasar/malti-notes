@@ -1,4 +1,5 @@
 .site-header {
+  font-family: var(--font-ui);
   background: var(--component-panel-bg);
   border: 1px solid var(--component-panel-border);
   border-radius: var(--component-panel-radius);
@@ -70,6 +71,24 @@
   flex-wrap: wrap;
   gap: var(--space-sm) var(--space-md);
   align-items: center;
+}
+
+/* Desktop header: brand and navigation share one row whatever the font metrics;
+   the menu wraps its own items and search/theme stay pinned to the right edge. */
+@media (min-width: 981px) {
+  .site-nav-panel {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .site-nav-compact {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .site-search {
+    margin-left: auto;
+  }
 }
 
 .site-nav-compact .nav-link,

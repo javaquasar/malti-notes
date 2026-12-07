@@ -8,6 +8,10 @@
   --theme-name: "classic";
   --font-body: Georgia, "Times New Roman", serif;
   --font-mono: Consolas, "Courier New", monospace;
+  /* Headings follow the body face unless a theme sets its own; the site chrome
+     (header, navigation, search, theme switcher) uses one UI face in every theme. */
+  --font-heading: var(--font-body);
+  --font-ui: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
 
   --color-bg: #f4efe4;
   --color-bg-top: #f7f1e6;

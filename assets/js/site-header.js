@@ -85,8 +85,11 @@
     { value: "forest", label: "Forest" },
     { value: "contrast", label: "Contrast" },
     { value: "valletta", label: "Valletta" },
-    { value: "valletta-night", label: "Valletta Night" }
+    { value: "valletta-night", label: "Valletta Night" },
+    { value: "auto", label: "Auto" }
   ];
+  // "auto" follows the system light/dark preference with the Valletta pair.
+  const darkSchemeMedia = window.matchMedia("(prefers-color-scheme: dark)");
   const desktopReviewMedia = window.matchMedia("(min-width: 981px)");
 
   const getStoredTheme = () => {
@@ -94,13 +97,22 @@
     return themes.some((theme) => theme.value === stored) ? stored : "classic";
   };
 
+  const resolveTheme = (preference) => {
+    if (preference !== "auto") return preference;
+    return darkSchemeMedia.matches ? "valletta-night" : "valletta";
+  };
+
   const applyTheme = (theme) => {
     const safeTheme = themes.some((item) => item.value === theme) ? theme : "classic";
-    document.documentElement.dataset.theme = safeTheme;
+    document.documentElement.dataset.theme = resolveTheme(safeTheme);
+    document.documentElement.dataset.themePreference = safeTheme;
     storage.setString(THEME_STORAGE_KEY, safeTheme);
   };
 
   applyTheme(getStoredTheme());
+  darkSchemeMedia.addEventListener("change", () => {
+    if (getStoredTheme() === "auto") applyTheme("auto");
+  });
 
   const currentFile = (() => {
     const pathname = window.location.pathname || "";
@@ -183,7 +195,7 @@
       .join("");
 
     return `
-      <details class="nav-group${hasCurrent ?" is-current-group" : ""}"${hasCurrent ? " open" : ""}>
+      <details class="nav-group${hasCurrent ?" is-current-group" : ""}">
         <summary>${label}</summary>
         <div class="nav-menu">
           ${itemsHtml}
@@ -378,11 +390,14 @@
       const next = !header.classList.contains("nav-open");
       header.classList.toggle("nav-open", next);
       toggle.setAttribute("aria-expanded", String(next));
+      // The compact menu expands the current section; desktop dropdowns stay closed until asked for.
+      const currentGroup = header.querySelector(".nav-group.is-current-group");
+      if (next && currentGroup) currentGroup.open = true;
     });
   }
 
   if (themeSelect) {
-    themeSelect.value = document.documentElement.dataset.theme || "classic";
+    themeSelect.value = getStoredTheme();
     themeSelect.addEventListener("change", () => {
       applyTheme(themeSelect.value);
     });
@@ -427,7 +442,7 @@
           if (parent.tagName === "DETAILS") parent.open = true;
         }
         target.classList.add("is-search-target");
-        target.scrollIntoView({ block: "center", behavior: "smooth" });
+        target.scrollIntoView({ block: "center", behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
         if (!target.hasAttribute("tabindex")) target.setAttribute("tabindex", "-1");
         target.focus({ preventScroll: true });
         return;
@@ -511,10 +526,16 @@
         countFull.textContent = `${stats.total} saved`;
         countShort.textContent = String(stats.total);
       } else {
-        count.hidden = true;
-        countFull.textContent = "";
+        // With nothing saved yet, explain how cards get here when there is room (desktop sidebar).
+        const roomy = fab.classList.contains("is-sidebar-aligned");
+        count.hidden = !roomy;
+        countFull.textContent = roomy ? "Bookmark to add" : "";
         countShort.textContent = "";
       }
+      if (stats.due > 0) fab.setAttribute("aria-label", `Open review cards, ${stats.due} due`);
+      else if (stats.total > 0) fab.setAttribute("aria-label", `Open review cards, ${stats.total} saved`);
+      else fab.setAttribute("aria-label", "Open review cards; bookmark words and examples to add them");
+      fab.title = stats.total > 0 ? "" : "Bookmark words and examples on this page to review them later";
     }
   };
 
@@ -566,12 +587,52 @@
     }
   });
 
+  // Highlight the sidebar contents link of the section being read.
+  const sectionLinks = Array.from(document.querySelectorAll('.sidebar a[href^="#"]'))
+    .map((link) => ({ link, target: document.getElementById(decodeURIComponent(link.hash.slice(1))) }))
+    .filter((item) => item.target);
+  let sectionFrame = 0;
+  const updateCurrentSection = () => {
+    sectionFrame = 0;
+    const threshold = window.innerHeight * 0.3;
+    let active = null;
+    sectionLinks.forEach((item) => {
+      // Pages that filter their sections hide both the section and its contents link.
+      if (!item.link.getClientRects().length || !item.target.getClientRects().length) return;
+      const top = item.target.getBoundingClientRect().top;
+      if (top <= threshold && (!active || top > active.top)) active = { item, top };
+    });
+    sectionLinks.forEach((item) => {
+      const isActive = active?.item === item;
+      item.link.classList.toggle("is-active", isActive);
+      if (isActive) item.link.setAttribute("aria-current", "location");
+      else item.link.removeAttribute("aria-current");
+    });
+    const sidebar = active?.item.link.closest(".sidebar");
+    if (sidebar && sidebar.scrollHeight > sidebar.clientHeight) {
+      const linkBox = active.item.link.getBoundingClientRect();
+      const sidebarBox = sidebar.getBoundingClientRect();
+      if (linkBox.top < sidebarBox.top || linkBox.bottom > sidebarBox.bottom) {
+        sidebar.scrollTop += linkBox.top - sidebarBox.top - sidebar.clientHeight / 2;
+      }
+    }
+  };
+  if (sectionLinks.length) {
+    updateCurrentSection();
+    window.addEventListener("scroll", () => {
+      if (!sectionFrame) sectionFrame = window.requestAnimationFrame(updateCurrentSection);
+    }, { passive: true });
+    window.addEventListener("hashchange", updateCurrentSection);
+  }
+
   ensureReviewFab();
   window.addEventListener("storage", ensureReviewFab);
   window.addEventListener("focus", ensureReviewFab);
   desktopReviewMedia.addEventListener("change", ensureReviewFab);
   window.addEventListener("resize", ensureReviewFab);
   window.addEventListener("scroll", ensureReviewFab, { passive: true });
+  // Late layout shifts (fonts, generated content) move the sidebar after the first placement.
+  if ("ResizeObserver" in window) new ResizeObserver(() => ensureReviewFab()).observe(document.body);
   document.addEventListener("visibilitychange", () => {
     if (document.visibilityState === "visible") {
       ensureReviewFab();

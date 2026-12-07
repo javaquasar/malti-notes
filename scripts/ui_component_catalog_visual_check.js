@@ -78,7 +78,7 @@ function main() {
     PLAYWRIGHT_USE_BUNDLED: "1",
     VISUAL_PAGES: uiComponentCatalogPage,
     VISUAL_PORT: process.env.UI_CATALOG_VISUAL_PORT || "4179",
-    VISUAL_THEMES: "classic,forest,contrast"
+    VISUAL_THEMES: "classic,forest,contrast,valletta,valletta-night"
   });
   const currentFolder = parseOutputFolder(output);
 

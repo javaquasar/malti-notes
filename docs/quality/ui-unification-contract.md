@@ -95,7 +95,7 @@ Each entry below is exact, file-bound and count-bound. CSS selector ownership is
 | assets/js/render-vocab-cards.js | script-factory | 9 | Existing DOM/class/style factory implementation in render-vocab-cards.js. Parsed function signatures are frozen for review, including geometry and legacy surfaces; registration is not a claim that legacy debt is resolved. |
 | assets/js/render-vocab-table.js | script-factory | 7 | Existing DOM/class/style factory implementation in render-vocab-table.js. Parsed function signatures are frozen for review, including geometry and legacy surfaces; registration is not a claim that legacy debt is resolved. |
 | assets/js/review-cards.js | script-factory | 15 | Existing DOM/class/style factory implementation in review-cards.js. Parsed function signatures are frozen for review, including geometry and legacy surfaces; registration is not a claim that legacy debt is resolved. |
-| assets/js/site-header.js | script-factory | 11 | Existing DOM/class/style factory implementation in site-header.js. Parsed function signatures are frozen for review, including geometry and legacy surfaces; registration is not a claim that legacy debt is resolved. |
+| assets/js/site-header.js | script-factory | 12 | Existing DOM/class/style factory implementation in site-header.js. Parsed function signatures are frozen for review, including geometry and legacy surfaces; registration is not a claim that legacy debt is resolved. The sidebar contents scrollspy only toggles the shared is-active class and aria-current on existing links. |
 | assets/js/site-map-pages.js | script-factory | 3 | Existing DOM/class/style factory implementation in site-map-pages.js. Parsed function signatures are frozen for review, including geometry and legacy surfaces; registration is not a claim that legacy debt is resolved. |
 | assets/js/today.js | script-factory | 1 | Existing DOM/class/style factory implementation in today.js. Parsed function signatures are frozen for review, including geometry and legacy surfaces; registration is not a claim that legacy debt is resolved. |
 | assets/js/topic-picker.js | script-factory | 3 | Existing DOM/class/style factory implementation in topic-picker.js. Parsed function signatures are frozen for review, including geometry and legacy surfaces; registration is not a claim that legacy debt is resolved. |
@@ -108,7 +108,7 @@ Each entry below is exact, file-bound and count-bound. CSS selector ownership is
 | assets/js/vocabulary-games.js | script-factory | 15 | Existing DOM/class/style factory implementation in vocabulary-games.js. Parsed function signatures are frozen for review, including geometry and legacy surfaces; registration is not a claim that legacy debt is resolved. |
 | assets/js/word-search-game.js | script-factory | 28 | Existing DOM/class/style factory implementation in word-search-game.js. Parsed function signatures are frozen for review, including geometry and legacy surfaces; registration is not a claim that legacy debt is resolved. |
 | assets/js/year4-exam.js | script-factory | 9 | Existing DOM/class/style factory implementation in year4-exam.js. Parsed function signatures are frozen for review, including geometry and legacy surfaces; registration is not a claim that legacy debt is resolved. |
-| assets/css/site/base.css | shared-selector | 23 | Registered shared surface owner: base.css. Selectors remain centralized here; adding or moving a surface requires a described component/ownership change. |
+| assets/css/site/base.css | shared-selector | 25 | Registered shared surface owner: base.css. Selectors remain centralized here; adding or moving a surface requires a described component/ownership change. It also owns the zero-specificity :focus-visible ring for interactive elements; component focus styles override it. The .sidebar a.is-active state marks the contents link of the section being read. |
 | assets/css/site/components.css | shared-selector | 71 | Registered shared surface owner: components.css. Selectors remain centralized here; adding or moving a surface requires a described component/ownership change. |
 | assets/css/site/exercises.css | shared-selector | 25 | U04 field migration removes the exercise-input-label surface and legacy input/select skin. components.css now owns field appearance; this sheet retains exercise composition, choice/token debt and feedback contracts. See docs/analysis/exercise-fields-unification.md. |
 | assets/css/site/games.css | shared-selector | 11 | Registered shared surface owner: games.css. Selectors remain centralized here; adding or moving a surface requires a described component/ownership change. |
@@ -817,27 +817,28 @@ Existing DOM/class/style factory implementation in review-cards.js. Parsed funct
 | renderEmpty | 1 | `960267c63596ceb8844a5ea48d62fbab9352213973698411b45599fbb378b5bb` |
 | anonymous factory | 1 | `9ba8367cd96474f55cd9e08ac8aa915e4acd800e33372202564fe758844af169` |
 | anonymous factory | 1 | `ae808c5e916a052ad43a8c92f48dbb98fafcf89c6141cf21e8011d5513524e42` |
-| renderTopicOverview | 1 | `d3c2e5e6b55ff43df1c7844eb9cebfa910f18c78a1d6d463d746eb9e4cad05d2` |
+| renderTopicOverview | 1 | `be68c27791ee67792273d377a30de7bf06ee6b5b615e57917e83d7000ac2b37f` |
 | anonymous factory | 1 | `f7e7569c737281d5d6c37b94b00e68ddf3eb5d923bc8ffe2fbb9e42bebe3837b` |
 | renderCurrentCardStage | 1 | `fba77167e4857fbe409cb36419772c240219c6b2c02bce1d77361a0a1ea55dc9` |
 
 ## assets/js/site-header.js (script-factory)
 
-Existing DOM/class/style factory implementation in site-header.js. Parsed function signatures are frozen for review, including geometry and legacy surfaces; registration is not a claim that legacy debt is resolved.
+Existing DOM/class/style factory implementation in site-header.js. Parsed function signatures are frozen for review, including geometry and legacy surfaces; registration is not a claim that legacy debt is resolved. The sidebar contents scrollspy only toggles the shared is-active class and aria-current on existing links.
 
 | Registered element | Count | Signature |
 | --- | ---: | --- |
-| anonymous factory | 1 | `b7ddf53858960e35ddb5960755b19a96f1939e340113cdf67958d0fa3bb6d4d0` |
+| anonymous factory | 1 | `de82d38b9c78b2dca4216ce825d536dae52e397d8d8ae63b84fbd9697551e787` |
 | renderSearch | 1 | `0bd35383ab1f3ec3a8c228e4dc98fb15326a4cc7b590d7740f697fb00781212b` |
-| anonymous factory | 1 | `2089fd28799c3673daa7831b9990a63e5462fac3d31b82022af3a24c4178bf00` |
+| anonymous factory | 1 | `1354df574c869c71329abcd5e81885456467bc33be20cc7559641955e316ca46` |
 | anonymous factory | 1 | `76fc47cecfc20b07e536fe9e98c77c4e3fe9d500101863716c80edf09adeef80` |
 | anonymous factory | 1 | `926e0a412cb952924238bb20051f6f06f78712b493f520e3a9bf3eebeb7070c0` |
 | showUpdate | 1 | `9d63687ae48018606d2a5062f5460ae2f5fdcdada43dd4e30aa555234aa6e53e` |
-| ensureReviewFab | 1 | `b612f7abe71f8683ebf9b50427f6203b100064e23afdd0c3e90976353241ae2b` |
+| ensureReviewFab | 1 | `1070d11b28bd0d242b3c5adcf977eea18330307873d6d4cdd5a1692ecc5a239b` |
 | anonymous factory | 1 | `cb11a346523a5cc54727f85fa05637f5b11f592192d76b8d5fd48f68f92ec040` |
-| locate | 1 | `d2bb4502d0003d6b62148fb7b6c02e44baba1d7374771aa48a293a470eec8914` |
+| locate | 1 | `a3e118920b221dc5e5d0570e803668f47876593b3bbab16987fca70113fb0781` |
 | closeSearch | 1 | `dff9631e55a4cdc3cd7bbdbe390424be363578e7dec14c50f95ec4e205de280b` |
 | anonymous factory | 1 | `eb8a52ef5e37fdd03e738f4460313fd33cd6ee1d961bc8378e03ef45a2b66814` |
+| anonymous factory | 1 | `b7f9a76ac9747d61757d07ed32203a0c3f9a692599c9ebc286470fdcde4b417d` |
 
 ## assets/js/site-map-pages.js (script-factory)
 
@@ -1008,7 +1009,7 @@ Existing DOM/class/style factory implementation in year4-exam.js. Parsed functio
 
 ## assets/css/site/base.css (shared-selector)
 
-Registered shared surface owner: base.css. Selectors remain centralized here; adding or moving a surface requires a described component/ownership change.
+Registered shared surface owner: base.css. Selectors remain centralized here; adding or moving a surface requires a described component/ownership change. It also owns the zero-specificity :focus-visible ring for interactive elements; component focus styles override it. The .sidebar a.is-active state marks the contents link of the section being read.
 
 | Registered element | Count | Signature |
 | --- | ---: | --- |
@@ -1035,6 +1036,8 @@ Registered shared surface owner: base.css. Selectors remain centralized here; ad
 | .mini | 1 | `f28518b26b86f0871dbef35942c1844a4ed09d1d6ae0a1275b7232150d271c5a` |
 | .hero-band, .band | 1 | `f6c43c5592d4811337284d66f7d84438094066917d2ab9adff71358e897ef016` |
 | .list | 1 | `fe8627ed0c7a8a77748099b6d6765eb411834df6ad2bc3d16d98e306dc185b7e` |
+| :where(a[href], button, summary, select, input, textarea, [tabindex]:not([tabindex="-1"])):focus-visible | 1 | `259d1dfe665d7e32e9e4ffbaecf6cd248ebff4e86edc2a9e62bb3180acc256bc` |
+| .sidebar a.is-active | 1 | `94d1096fe7a3e3a5c631637c30b383fe9e39326972f9d3affd2c47ab74b2b2c1` |
 
 ## assets/css/site/components.css (shared-selector)
 

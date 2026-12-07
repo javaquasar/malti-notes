@@ -71,6 +71,7 @@ body {
 h1,
 h2,
 h3 {
+  font-family: var(--font-heading);
   margin: 0 0 10px;
   line-height: 1.1;
 }
@@ -223,9 +224,43 @@ h3 { font-size: 1.08rem; }
 
 .sidebar a:hover { border-bottom-color: var(--accent); }
 
+.sidebar a.is-active {
+  color: var(--text-brand);
+  border-bottom-color: var(--accent);
+}
+
+@media (min-width: 981px) {
+  /* Long contents lists scroll inside the sticky sidebar and leave room below it
+     for the Review shortcut, which is aligned to the bottom edge of the sidebar. */
+  .sidebar {
+    max-height: calc(100vh - 7rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+}
+
 .mini {
   font-size: 0.93rem;
   color: var(--text-muted);
 }
 
 
+
+/* Keyboard focus: a visible ring for every interactive element. :where() keeps the
+   specificity at zero, so component-specific focus styles still win. */
+:where(a[href], button, summary, select, input, textarea, [tabindex]:not([tabindex="-1"])):focus-visible {
+  outline: 2px solid var(--text-brand);
+  outline-offset: 2px;
+}
+
+/* Respect the system "reduce motion" setting for transitions, animations and scrolling. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

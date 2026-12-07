@@ -363,7 +363,7 @@
                 refreshAll(true);
                 var stage = byId("review-stage");
                 if (stage && typeof stage.scrollIntoView === "function") {
-                    stage.scrollIntoView({ behavior: "smooth", block: "start" });
+                    stage.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
                 }
             });
         });
@@ -390,7 +390,7 @@
                 refreshAll(true);
                 var stage = byId("review-stage");
                 if (stage && typeof stage.scrollIntoView === "function") {
-                    stage.scrollIntoView({ behavior: "smooth", block: "start" });
+                    stage.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
                 }
             });
         });
@@ -1576,7 +1576,7 @@
         function scrollToStage() {
             var stage = byId("review-stage");
             if (stage && typeof stage.scrollIntoView === "function") {
-                stage.scrollIntoView({ behavior: "smooth", block: "start" });
+                stage.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
             }
         }
 

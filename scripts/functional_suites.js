@@ -2,7 +2,8 @@ const functionalSuites = {
   "navigation-search": [
     "site search opens the matching page",
     "site search finds and reveals learning content",
-    "site directory is generated from the shared map"
+    "site directory is generated from the shared map",
+    "section menus stay closed until requested"
   ],
   course: [
     "course path saves objectives and quick-check progress",
@@ -59,7 +60,12 @@ const functionalSuites = {
     "generated banks keep the shared card styling",
     "verified example banks render without quarantined content",
     "framed content groups keep the shared visual contract",
-    "theme choice survives a reload"
+    "theme choice survives a reload",
+    "auto theme follows the system colour scheme",
+    "desktop header keeps one row and pins search controls",
+    "keyboard focus stays visible and reduced motion is respected",
+    "site chrome keeps one font across themes",
+    "sidebar highlights the current section and the review shortcut explains itself"
   ],
   "offline-pwa": [
     "offline application assets are registered",
