@@ -42,6 +42,59 @@ The page-by-page evidence is maintained in the [phrase-bank audit](analysis/phra
 
 The design remains a proposal until that validation work begins: [multi-language framework proposal](proposals/multi-language-framework.md).
 
+### 6. Practise questions, negation and past events in everyday situations
+
+**Status** — Planned. Build stages 1–4 first. Then combine those skills in a detective game and extend practice across the topic library.
+
+#### 1. In-Negattiv — Negation
+
+Add a Grammar page that connects the patterns in Verbs Guide and Modals and Needs. Cover present and past verbs, forms of *kien*, possession, modal verbs, *hemm* and negative commands.
+
+- Turn an affirmative sentence into a negative one, choose the correct verb form and repair a mistake.
+- Reorder words to build a negative sentence, turn a command into a prohibition and negate a sentence heard aloud.
+- After checking, show the original and corrected forms together. Mark the negative particle, stem changes and ending with text labels as well as colour.
+
+#### 2. Il-Liġi — Law and Justice
+
+Build a vocabulary page with about 35–40 words and expressions covering people, places, offences, rights, obligations, evidence and actions. Reuse existing entries such as *xhud*, *qorti* and *avukat* so learners keep their review history.
+
+Pair the cards with an original police station dialogue and a short incident report. Ask learners to match roles to definitions, complete sentences, answer comprehension questions and write a short opinion about a community rule.
+
+#### 3. Kliem Interrogattiv and Il-Passat — Questions and past tense
+
+- Create an interactive Question Words page linked from Verbs Guide. Cover *min*, *fejn*, *meta*, *għaliex*, *kif*, *kemm*, *liema* and *xiex*. Give learners an answer and ask them to form a question about a highlighted detail. Accept equivalent questions where appropriate.
+- Extend the existing Verbs Guide with a conjugation table that switches between present and past, affirmative and negative. Practise matching verb endings to subjects, correcting errors and writing a short account of yesterday.
+
+#### 4. Veru jew Falz — Listening game
+
+Write six original stories about a grandparent, shopping, a holiday, a police station, a daily routine and a friend. Let the learner hear a story and mark each statement true or false. After each check, replay the passage that supports the answer and show its Maltese transcript, English translation and a short explanation. For a false statement, identify the detail that needs correcting.
+
+#### 5. Id-Ditektiv — Detective game
+
+Start with *Il-Basket Mitluf* (The Missing Bag). The learner reads an incident description, chooses questions for witnesses, listens to their replies, checks statements and spots a contradiction. Finish with a short report in the past tense. Offer a bilingual model and a checklist for the report. Link mistakes to the relevant practice from stages 1–4.
+
+#### 6. Extend existing practice
+
+| Existing page | Addition |
+| --- | --- |
+| Opposites | New adjective pairs in context |
+| Comparisons | Correct comparative and superlative errors |
+| Picture Description | Describe a scene using specified adjectives with the right agreement |
+| Imperative Verbs | Change positive instructions into prohibitions |
+| Sentence Builder | Assemble questions and negative sentences |
+| Common Mistakes | Explain recurring errors in negation and past-tense agreement |
+| Daily Problems | Report lost property and describe an incident as a witness |
+| My practice | Mix questions, past forms and negative sentences in one round |
+
+#### Acceptance criteria for each stage
+
+- Keep documentation, interface text and explanations in English. Mark Maltese learning text with its language and omit lesson numbers from the public site.
+- Write original stories, prompts and examples. Verify forms and record sources through the [content verification workflow](content-verification.md). Use newly recorded or generated audio for original scripts.
+- Reuse [shared components](reference/ui-components.md), [typed learning data and stable IDs](learning-content-model.md). Preserve existing progress and avoid duplicate review cards.
+- For listening tasks, verify that Grace and Joseph play the same content and that switching voices preserves the current answer. Check that evidence playback matches the selected voice.
+- Reveal the English translation and explanation after checking. Save vocabulary to Review and make missed exercises available in My practice. Verify that a learner can reopen a mistake after reload and retry it successfully.
+- Test each flow on a phone and with a keyboard, including playback, answer feedback and retry. Check that narrow screens keep controls and feedback readable.
+
 ## Later
 
 - Build one small second-language prototype to test the proposed framework boundaries.
