@@ -41,3 +41,35 @@ pre-push hook validates outgoing commit tips. CI independently enforces the gate
 Never claim that local hooks prevent an administrator from bypassing policy.
 GitHub rulesets are a separate repository-owner decision documented in the
 mandatory authoring workflow.
+
+## Malti Notes delegation
+
+Use project roles from `.codex/agents/` for bounded assignments. Only the primary
+agent delegates. It owns scope, integration, the final answer and any requested
+Git operations or publication. Keep private recordings, unpublished voice packs
+and their local manifest changes out of commits unless explicitly requested.
+
+- **Light** — Handle a small fix, explanation or routine documentation change directly.
+- **Standard** — Delegate a distinct implementation or verification task when the
+  handoff saves work. Use an independent tester for a new interaction.
+- **Full** — For a new topic, game or shared contract, select relevant specialists
+  from [the role map](docs/agent-knowledge/INDEX.md). Run independent tasks in
+  parallel, at most three helpers at once. Sequence work on the same files.
+  Request independent review for grading, storage, release or shared UI risks.
+
+Prefer a fresh context for each new assignment. Supply the objective, paths,
+existing evidence, allowed edits, exclusions, checks and expected handoff.
+Read only the relevant topic note alongside the mandatory authoring references.
+Use targeted searches and summary counts for large banks, diffs and logs.
+Reuse a specialist for follow-up on the same question. Avoid duplicating an
+extraction, build or check on unchanged inputs unless independent verification
+or a project gate requires it.
+
+Helpers must not spawn agents, stage, commit, push or publish. Keep routine
+handoffs under 300 words and link evidence by path and item ID. Report blockers
+and skipped checks. If a role is unavailable, the primary agent can cover its
+task and must identify any missing independent verification. Never substitute
+an unrelated personal role by name.
+
+Write project documentation in English. Update [the knowledge index](docs/agent-knowledge/INDEX.md)
+when ownership or a reusable workflow changes. Keep priorities in [the roadmap](docs/roadmap.md).

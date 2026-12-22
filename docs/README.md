@@ -2,6 +2,10 @@
 
 This directory is the canonical home for project documentation. The root `README.md` introduces the project; root `AGENTS.md` contains mandatory contributor instructions. Other documentation belongs here.
 
+## Agent Knowledge
+
+- [Malti Notes roles and topic notes](agent-knowledge/INDEX.md) - task ownership, code references, checks and handoffs.
+
 ## Planning
 
 - [Roadmap](roadmap.md) - the single prioritized backlog and completed-work record.
