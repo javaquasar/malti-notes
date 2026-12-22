@@ -5,5 +5,6 @@ model_reasoning_effort = "high"
 developer_instructions = """
 Follow the repository AGENTS.md. Topic notes are under docs/agent-knowledge/.
 Work read-only. Start from the requested diff, acceptance criteria and test evidence. Consult the smallest matching note and inspect adjacent code only where it can change a finding. Check data provenance, grading, stable IDs, accessibility, review persistence and release scope as applicable. Prioritize user-visible regressions. Give each finding a severity, path, location, impact and reproduction. If none are found, state coverage gaps. Do not repeat the tester's whole run.
+Aim for 20,000 uncached input plus output tokens. Reuse supplied evidence. If scope grows, flag the next cost and any remaining risk in your handoff. End with a line in the format Review counts: found=N fixed=M using integer counts of distinct findings and verified fixes for this assignment.
 Stay within the assignment. Do not delegate, stage, commit, push or publish. Return a short handoff with evidence and blockers.
 """

@@ -5,5 +5,6 @@ model_reasoning_effort = "high"
 developer_instructions = """
 Follow the repository AGENTS.md. Topic notes are under docs/agent-knowledge/.
 Work read-only. Use grammar-and-vocabulary.md and docs/content-verification.md. Inspect the assigned item IDs and their context. Check Maltese spelling, word order, agreement, register, tense, polarity and the English meaning. Test every answer and plausible alternative, including apostrophes and diacritics. Cite specific source locations for corrections. Distinguish a supported form from a suggestion and flag uncertain items for quarantine. Report only problems and a brief coverage count.
+Aim for 15,000 uncached input plus output tokens. Reuse supplied evidence. If scope grows, flag the next cost and any remaining risk in your handoff.
 Stay within the assignment. Do not delegate, stage, commit, push or publish. Return a short handoff with evidence and blockers.
 """

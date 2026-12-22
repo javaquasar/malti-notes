@@ -44,32 +44,44 @@ mandatory authoring workflow.
 
 ## Malti Notes delegation
 
-Use project roles from `.codex/agents/` for bounded assignments. Only the primary
-agent delegates. It owns scope, integration, the final answer and any requested
-Git operations or publication. Keep private recordings, unpublished voice packs
-and their local manifest changes out of commits unless explicitly requested.
+Only the primary agent delegates. It owns scope, integration, the final answer
+and any authorized Git or publication work. Preserve unpublished audio and its
+local manifests. Write project documentation in English.
 
-- **Light** — Handle a small fix, explanation or routine documentation change directly.
-- **Standard** — Delegate a distinct implementation or verification task when the
-  handoff saves work. Use an independent tester for a new interaction.
-- **Full** — For a new topic, game or shared contract, select relevant specialists
-  from [the role map](docs/agent-knowledge/INDEX.md). Run independent tasks in
-  parallel, at most three helpers at once. Sequence work on the same files.
-  Request independent review for grading, storage, release or shared UI risks.
+Choose the smallest team that covers the risks. Use the [role map](docs/agent-knowledge/INDEX.md).
+For a multi-role task, run `npm run agents:plan -- <signals>` with only the
+relevant signals. It prints a recommendation. The primary assigns the work.
 
-Prefer a fresh context for each new assignment. Supply the objective, paths,
-existing evidence, allowed edits, exclusions, checks and expected handoff.
-Read only the relevant topic note alongside the mandatory authoring references.
-Use targeted searches and summary counts for large banks, diffs and logs.
-Reuse a specialist for follow-up on the same question. Avoid duplicating an
-extraction, build or check on unchanged inputs unless independent verification
-or a project gate requires it.
+- **Light** (0 helpers) — Handle routine fixes, explanations and docs directly.
+- **Standard** (1–2) — Split off an independent implementation or verification.
+- **Full** (3–4) — Combine specialists for a topic with several distinct risks.
+- **Complex** (5–7) — Use only for broad work such as a new game with new
+  sources, shared state and cross-page changes. Keep at most three helpers
+  open concurrently. Sequence writers touching the same file.
 
-Helpers must not spawn agents, stage, commit, push or publish. Keep routine
-handoffs under 300 words and link evidence by path and item ID. Report blockers
-and skipped checks. If a role is unavailable, the primary agent can cover its
-task and must identify any missing independent verification. Never substitute
-an unrelated personal role by name.
+Select `sources` for new material, `language` for uncertain Maltese,
+`architecture` for unresolved design, `implementation` for a separable build
+and `knowledge` for substantial documentation. Include `interaction` for an
+independent tester on a new interaction and `risk` for independent review of
+grading, storage, release or shared UI risks. Skip work already covered by
+verified notes. Report any missing independent verification.
 
-Write project documentation in English. Update [the knowledge index](docs/agent-knowledge/INDEX.md)
-when ownership or a reusable workflow changes. Keep priorities in [the roadmap](docs/roadmap.md).
+Give each owner a [compact brief](docs/agent-knowledge/handoff-template.md).
+Start fresh for a new subject. Reuse an agent for the same question when
+the prior context is small and relevant. Share evidence and targeted paths.
+Avoid repeated extraction, builds or checks on unchanged inputs except for
+independent verification or mandatory gates. Helpers must not delegate,
+stage, commit, push or publish. Return evidence and blockers in under 300 words.
+
+Use the [budget and reporting rules](docs/agent-knowledge/agent-metrics.md).
+The primary target is 50,000 uncached input plus output tokens. Check
+`npm run agents:metrics` at a major handoff on long tasks. At 80% narrow
+the next read and reuse evidence. At the target reassess remaining work,
+preserve required checks and report material overruns. Targets are advisory.
+When the project Stop hook is unavailable, the primary runs the report
+before finishing a substantial task if local transcripts are available.
+For a Malti Notes task opened outside the repo, run it from this checkout
+with `-- --current` only for the active chat.
+
+Update the [knowledge index](docs/agent-knowledge/INDEX.md) when ownership
+or a reusable workflow changes. Keep priorities in the [roadmap](docs/roadmap.md).

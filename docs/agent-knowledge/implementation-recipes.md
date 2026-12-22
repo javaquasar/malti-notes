@@ -1,0 +1,11 @@
+# Implementation recipes
+
+Start with the [authoring workflow](../quality/material-authoring.md) and `npm run materials:preflight`. Find a [source bank](content-inventory.md) and choose a [component](component-catalog.md). Apply the steps relevant to the feature.
+
+1. **Add a page.** Follow the [page structure and stylesheet order](project-map.md). Give sections stable IDs and mark Maltese text with `lang="mt"`. Register the page in `assets/data/site-map.json`. Check page coverage in `scripts/visual_config.js` and offline assets in `scripts/build_service_worker.js`.
+2. **Add examples and Review.** Match each `data-example-group` to a bank group ID. In `pasta_recipe.html`, follow the script order from storage and Review through learning content and the bank renderer. Set the real `sourcePage` and keep the review prefix and item slugs stable. Bookmark one sentence, reload and follow its source from Review.
+3. **Grade on the page.** Bind `data-exercise-src` to the bank URL and `data-exercise-set` to the set ID on the same container. `assets/js/exercise-runner.js` scans on startup. Supply stable item IDs, explanations and any intended `reviewCard`. Verify [exercise progress, mistakes and Review](review-and-progress.md) separately.
+4. **Add a fixed My practice route.** Match the route ID in `PRACTICE_ROUTES` in `assets/js/study-session-core.js` to the set ID. Supply level, title, bank path and source anchor. Use the route’s `levelId` and `id` in the link, as in `today.html?level=mixed&topic=in-negattiv`. Trace `planFixedPractice` and the controller in `assets/js/study-session.js`. Test a missed item across reload and an unaided retry. See [negation](grammar-and-vocabulary.md#in-negattiv-pilot).
+5. **Play a mapped clip.** Follow `today.html`. Load the Review store and provide `data-word-audio-player` and `data-word-audio-status` before `word-audio.js`. Pair `data-word-audio-button` with `data-word-audio-text` for fixed text or `data-word-audio-source` for a selector whose text changes. Verify voice selection, unavailable clips and [publication scope](audio.md).
+
+Run the [relevant checks](test-matrix.md). If generated search or offline files are stale, rebuild with `npm run search:build` then `npm run pwa:build` as applicable. Inspect the generated changes and rerun checks.

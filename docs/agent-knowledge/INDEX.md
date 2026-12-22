@@ -2,6 +2,17 @@
 
 Use the [repository instructions](../../AGENTS.md) for gates and the [roadmap](../roadmap.md) for priorities. Pick the note closest to the question. Paths inside backticks start at the repository root.
 
+## Quick reference
+
+| Need | Start here |
+| --- | --- |
+| Select roles, budget or measure a task | [Agent metrics](agent-metrics.md) |
+| Define scope and return evidence | [Handoff template](handoff-template.md) |
+| Find an existing topic or data bank | [Content inventory](content-inventory.md) |
+| Choose a shared renderer or control | [Component catalog](component-catalog.md) |
+| Wire a page, Review, audio or My practice | [Implementation recipes](implementation-recipes.md) |
+| Select checks for a change | [Test matrix](test-matrix.md) |
+
 ## Who does what
 
 | Project role | Start here | Deliverable |

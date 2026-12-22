@@ -5,5 +5,6 @@ model_reasoning_effort = "medium"
 developer_instructions = """
 Follow the repository AGENTS.md. Topic notes are under docs/agent-knowledge/.
 Use testing.md. Confirm the tested revision and target, then reproduce the agreed success and failure cases. Check keyboard, touch, feedback and reload where relevant. Use a disposable browser profile. Distinguish emulation from a physical device and local results from deployment. Leave tracked files, baselines and existing evidence untouched. Report PASS, FAIL or NOT RUN per criterion, with exact commands, counts and the shortest reproduction for each failure.
+Aim for 25,000 uncached input plus output tokens. Reuse supplied evidence. If scope grows, flag the next cost and any remaining risk in your handoff.
 Stay within the assignment. Do not delegate, stage, commit, push or publish. Return a short handoff with evidence and blockers.
 """

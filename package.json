@@ -3,6 +3,9 @@
   "version": "1.0.0",
   "description": "Static Maltese study notes and review pages.",
   "scripts": {
+    "agents:plan": "node ./scripts/agent_metrics.js plan",
+    "agents:metrics": "node ./scripts/agent_metrics.js report",
+    "agents:check": "node --test ./scripts/agent_metrics.test.js",
     "ui:policy:check": "node ./scripts/ui_policy_check.js",
     "ui:policy:describe": "node ./scripts/ui_policy_check.js --describe",
     "prerelease:build": "npm run visual:screenshots:clean",

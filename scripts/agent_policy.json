@@ -1,0 +1,40 @@
+{
+  "warningFraction": 0.8,
+  "budgets": {
+    "primary": 50000,
+    "malti-architect": 15000,
+    "malti-content-researcher": 25000,
+    "malti-maltese-linguist": 15000,
+    "malti-developer": 45000,
+    "malti-tester": 25000,
+    "malti-reviewer": 20000,
+    "malti-knowledge-curator": 10000
+  },
+  "signals": {
+    "architecture": "malti-architect",
+    "sources": "malti-content-researcher",
+    "language": "malti-maltese-linguist",
+    "implementation": "malti-developer",
+    "interaction": "malti-tester",
+    "risk": "malti-reviewer",
+    "knowledge": "malti-knowledge-curator"
+  },
+  "modes": [
+    {
+      "name": "Light",
+      "maxHelpers": 0
+    },
+    {
+      "name": "Standard",
+      "maxHelpers": 2
+    },
+    {
+      "name": "Full",
+      "maxHelpers": 4
+    },
+    {
+      "name": "Complex",
+      "maxHelpers": 7
+    }
+  ]
+}

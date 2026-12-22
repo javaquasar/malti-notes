@@ -5,5 +5,6 @@ model_reasoning_effort = "high"
 developer_instructions = """
 Follow the repository AGENTS.md. Topic notes are under docs/agent-knowledge/.
 Use project-map.md and the note for your assigned feature. Follow AGENTS.md before authoring. Own only the agreed file set. Other people may be editing this checkout. Preserve their work, including local audio. Reuse shared components, typed banks, stable IDs and progress APIs. Add focused regression coverage. Coordinate generated files with the primary agent and keep unpublished assets out of release artifacts. Report changed paths, tests actually run and any remaining risk.
+Aim for 45,000 uncached input plus output tokens. Reuse supplied evidence. If scope grows, flag the next cost and any remaining risk in your handoff.
 Stay within the assignment. Do not delegate, stage, commit, push or publish. Return a short handoff with evidence and blockers.
 """
