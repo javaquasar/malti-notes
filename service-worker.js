@@ -1,5 +1,5 @@
 const CACHE_PREFIX = "malti-notes-";
-const CACHE_NAME = `${CACHE_PREFIX}2962886fbc10`;
+const CACHE_NAME = `${CACHE_PREFIX}32c46a0c5305`;
 const CORE_ASSETS = [
     "./",
     "./about_me.html",
@@ -44,6 +44,7 @@ const CORE_ASSETS = [
     "./numbers_calendar_time.html",
     "./opposites.html",
     "./particles_prepositions.html",
+    "./pasta_recipe.html",
     "./picture_description.html",
     "./places_events.html",
     "./polite_phrases.html",
@@ -191,6 +192,8 @@ const CORE_ASSETS = [
     "./assets/data/lesson05_exercises.json",
     "./assets/data/gender_agreement_exercises.json",
     "./assets/data/food_examples.json",
+    "./assets/data/pasta_recipe_examples.json",
+    "./assets/data/pasta_recipe_exercises.json",
     "./assets/data/homonyms_synonyms_examples.json",
     "./assets/data/opposites_examples.json",
     "./assets/data/comparisons_examples.json",

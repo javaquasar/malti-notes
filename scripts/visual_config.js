@@ -28,6 +28,7 @@ const fullPageVisualPages = [
   "numbers_calendar_time.html",
   "numbers_calendar_time.html?course=b2&chapter=b2-imperative&step=2&view=chapter",
   "picture_description.html",
+  "pasta_recipe.html",
   "prepositions_place.html",
   "pronouns_possessives.html",
   "restaurant_ordering.html",

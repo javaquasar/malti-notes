@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Follow a bilingual Maltese recipe for pasta with tomato sauce and practise the cooking commands.">
+    <title>Għaġin biz-zalza — Pasta with Tomato Sauce</title>
+    <link rel="icon" type="image/svg+xml" href="./assets/img/favicon-option-speech.svg">
+    <link rel="stylesheet" href="./assets/css/theme.css">
+    <link rel="stylesheet" href="./assets/css/site.css">
+    <link rel="stylesheet" href="./assets/css/pages.css">
+</head>
+<body>
+<div class="page">
+    <header class="site-header"><a class="site-brand" href="./index.html">Maltese Study Site</a></header>
+    <div class="grid">
+        <aside class="sidebar">
+            <h2>Contents</h2>
+            <nav aria-label="Pasta recipe sections">
+                <ul>
+                    <li><a href="#ingredients">Ingredients</a></li>
+                    <li><a href="#recipe">Recipe</a></li>
+                    <li><a href="#cook">Practice</a></li>
+                    <li><a href="./food_preferences.html#kitchen-details">Cooking and Serving</a></li>
+                </ul>
+            </nav>
+        </aside>
+        <main class="content">
+            <section class="content-card">
+                <h1 lang="mt">Għaġin biz-zalza</h1>
+                <p>Pasta with tomato sauce</p>
+            </section>
+            <section class="content-card" id="ingredients">
+                <h2>Ingredients</h2>
+                <div data-example-group="pasta-ingredients" data-bank-layout="reading"></div>
+            </section>
+            <section class="content-card" id="recipe">
+                <h2>Recipe</h2>
+                <p>Cook the pasta for the time given on the packet while you make the sauce.</p>
+                <h3>Cook the pasta</h3>
+                <div data-example-group="pasta-cook-pasta" data-bank-layout="reading"></div>
+                <h3 class="mt-16">Make the sauce</h3>
+                <div data-example-group="pasta-make-sauce" data-bank-layout="reading"></div>
+                <h3 class="mt-16">Finish the dish</h3>
+                <div data-example-group="pasta-finish-dish" data-bank-layout="reading"></div>
+            </section>
+            <section class="content-card" id="cook">
+                <h2>Practice</h2>
+                <div data-exercise-set="pasta-recipe-check" data-exercise-src="./assets/data/pasta_recipe_exercises.json"></div>
+            </section>
+            <noscript>Enable JavaScript to load the recipe and practice.</noscript>
+        </main>
+    </div>
+</div>
+<script src="./assets/js/storage.js"></script>
+<script src="./assets/js/review-store.js"></script>
+<script src="./assets/js/mistake-store.js"></script>
+<script src="./assets/js/learning-content.js"></script>
+<script src="./assets/js/render-example-banks.js"></script>
+<script src="./assets/js/exercise-runner.js"></script>
+<script src="./assets/js/site-header.js"></script>
+<script>
+window.renderExampleBanksFromData({
+    dataUrl: "./assets/data/pasta_recipe_examples.json",
+    sourcePage: "pasta_recipe.html#recipe",
+    reviewPrefix: "pasta-recipe",
+    defaultTopic: "Pasta with Tomato Sauce",
+    containerClass: "stack",
+    groupViews: {
+        "pasta-ingredients": { presentation: "reading" },
+        "pasta-cook-pasta": { presentation: "reading" },
+        "pasta-make-sauce": { presentation: "reading" },
+        "pasta-finish-dish": { presentation: "reading" }
+    }
+});
+</script>
+</body>
+</html>

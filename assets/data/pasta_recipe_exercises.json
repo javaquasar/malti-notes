@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 2,
+  "source": {
+    "kind": "site",
+    "page": "pasta_recipe.html",
+    "file": "User-supplied bilingual pasta recipe"
+  },
+  "topic": "Pasta with Tomato Sauce",
+  "sets": [
+    {
+      "id": "pasta-recipe-check",
+      "sourcePage": "pasta_recipe.html#cook",
+      "title": "Cook the pasta",
+      "passPercent": 80,
+      "items": [
+        {
+          "id": "pasta-before-adding",
+          "type": "multiple-choice",
+          "prompt": "The pot is full. Which instruction comes before you add the pasta?",
+          "choices": [
+            "Saffi l-għaġin.",
+            "Għalli l-ilma.",
+            "Żid l-għaġin."
+          ],
+          "answer": "Għalli l-ilma.",
+          "explanation": "Għalli l-ilma means “Boil the water.” Wait until it boils before adding the pasta.",
+          "reviewCard": {
+            "maltese": "Għalli l-ilma.",
+            "english": "Boil the water."
+          }
+        },
+        {
+          "id": "pasta-pour-command",
+          "type": "order-words",
+          "prompt": "Put the words in order to say “Pour the tomatoes into a pan.”",
+          "tokens": [
+            "Ferra'",
+            "t-tadam",
+            "ġo",
+            "taġen."
+          ],
+          "answer": "Ferra' t-tadam ġo taġen.",
+          "explanation": "Ferra' tells you to pour. Ġo taġen means “into a pan.”",
+          "reviewCard": {
+            "maltese": "Ferra' t-tadam ġo taġen.",
+            "english": "Pour the tomatoes into a pan."
+          }
+        },
+        {
+          "id": "pasta-sauce-cooking",
+          "type": "multiple-choice",
+          "prompt": "You have crushed the tomatoes and added salt. Which instruction cooks the sauce?",
+          "choices": [
+            "Iftaħ bott tadam.",
+            "Raxxax ftit melħ.",
+            "Ħawwad u sajjar għal għaxar minuti."
+          ],
+          "answer": "Ħawwad u sajjar għal għaxar minuti.",
+          "explanation": "Ħawwad u sajjar għal għaxar minuti means “Stir and cook for ten minutes.”",
+          "reviewCard": {
+            "maltese": "Ħawwad u sajjar għal għaxar minuti.",
+            "english": "Stir and cook for ten minutes."
+          }
+        },
+        {
+          "id": "pasta-drain-command",
+          "type": "fill-blank",
+          "prompt": "Complete ___ l-għaġin. Use the command that means “Drain the pasta.”",
+          "answer": "Saffi",
+          "explanation": "Saffi l-għaġin means “Drain the pasta.” Saffi tells you to remove the cooking water.",
+          "reviewCard": {
+            "maltese": "Saffi l-għaġin.",
+            "english": "Drain the pasta."
+          }
+        },
+        {
+          "id": "pasta-last-step",
+          "type": "multiple-choice",
+          "prompt": "The pasta is drained and the sauce is ready. Which instruction finishes the dish?",
+          "choices": [
+            "Xerred iz-zalza fuq l-għaġin.",
+            "Żid l-għaġin.",
+            "Kisser it-tadam b'furketta."
+          ],
+          "answer": "Xerred iz-zalza fuq l-għaġin.",
+          "explanation": "Xerred iz-zalza fuq l-għaġin means “Spread the sauce over the pasta.”",
+          "reviewCard": {
+            "maltese": "Xerred iz-zalza fuq l-għaġin.",
+            "english": "Spread the sauce over the pasta."
+          }
+        }
+      ]
+    }
+  ]
+}

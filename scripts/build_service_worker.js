@@ -57,6 +57,8 @@ const coreAssets = [
   "./assets/data/lesson05_exercises.json",
   "./assets/data/gender_agreement_exercises.json",
   "./assets/data/food_examples.json",
+  "./assets/data/pasta_recipe_examples.json",
+  "./assets/data/pasta_recipe_exercises.json",
   "./assets/data/homonyms_synonyms_examples.json",
   "./assets/data/opposites_examples.json",
   "./assets/data/comparisons_examples.json",
