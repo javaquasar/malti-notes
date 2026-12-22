@@ -159,6 +159,7 @@
       ? `Continue at question ${saved.index + 1} of ${saved.entries.length}. Your answers are saved.`
       : isFixedPractice(route) ? repeats ? (route.repeatSetId ? 'Try a different example for each question on your repeat list.'
         : 'Answer again without hints to clear your repeat list.')
+        : route.id === 'in-negattiv' ? `${plan.fullCount} questions. Choose, build or write the negative sentence.`
         : `${plan.fullCount} questions. Write a complete sentence in Maltese for each one.`
         : `${plan.entries.length} short questions, one at a time.`);
     topicSelect.value = route.id;
@@ -216,19 +217,19 @@
   }
   function showSupport(entry, result) {
     const id = entry.item.id, support = core.supportFor(entry, plan.catalog);
-    const listening = entry.item.gameFormat === 'listen';
+    const hintOnly = entry.item.gameFormat === 'listen' || entry.chapterId === 'in-negattiv';
     const hinted = session.hints[id] === true;
-    const example = !listening && hinted && object(session.examples)[id] === true && Boolean(support.model);
-    const solution = !listening && hinted && object(session.solutions)[id] === true;
+    const example = !hintOnly && hinted && object(session.examples)[id] === true && Boolean(support.model);
+    const solution = !hintOnly && hinted && object(session.solutions)[id] === true;
     const checked = result?.checked === true;
     const hint = find('[data-study-hint]');
     const model = find('[data-study-model]');
     const answer = find('[data-study-solution]');
     hint.hidden = checked;
     hint.ariaExpanded = String(hinted);
-    model.hidden = listening || checked || !hinted || !support.model;
+    model.hidden = hintOnly || checked || !hinted || !support.model;
     model.ariaExpanded = String(example);
-    answer.hidden = listening || checked || !hinted || (Boolean(support.model) && !example);
+    answer.hidden = hintOnly || checked || !hinted || (Boolean(support.model) && !example);
     answer.ariaExpanded = String(solution);
     find('[data-study-help]').hidden = !hinted || checked;
     say('[data-study-help-explanation]', support.clue);
@@ -286,6 +287,27 @@
     controls.hidden = !word;
   }
 
+  function markNegationControls() {
+    if (route?.id !== 'in-negattiv') return;
+    panel.querySelectorAll('.exercise-choice, .exercise-token, [data-exercise-answer]').forEach(node => { node.lang = 'mt'; });
+  }
+
+  function showNegation(item) {
+    const comparison = find('[data-study-negation]');
+    if (!comparison) return;
+    comparison.hidden = !item;
+    say('[data-study-checked-title]', item ? 'Correct negative sentence' : 'Correct answer');
+    say('[data-study-affirmative]', item?.affirmative || '');
+    say('[data-study-change-note]', item?.changeNote || '');
+    const { prefix = '', stem = '', ending = '' } = item?.negativeParts || {};
+    say('[data-study-negative-form]', prefix + stem + ending);
+    for (const [part, value] of Object.entries({ prefix, stem, ending })) {
+      const mark = find(`[data-study-negative-${part}]`);
+      mark.parentElement.hidden = !value;
+      mark.textContent = value;
+    }
+  }
+
   function showCheckedAnswer(entry, result) {
     const { answer, answerTranslation, cue, gameFormat } = entry.item;
     const visible = Boolean(answerTranslation && result?.checked && !result.previousQuestion);
@@ -293,7 +315,9 @@
     const pronunciation = find('[data-study-checked-audio-for]');
     if (pronunciation) pronunciation.hidden = !visible || pronunciation.dataset.studyCheckedAudioFor !== entry.chapterId;
     let maltese = visible && !/[.!?,]$/.test(answer) ? answer + '.' : answer;
-    if (gameFormat === 'listen') {
+    const negation = entry.chapterId === 'in-negattiv';
+    showNegation(visible && negation ? entry.item : null);
+    if (gameFormat === 'listen' && !negation) {
       const pair = (cue.target || cue.maltese) + ' / ' + answer;
       maltese = cue.target ? cue.maltese + ' (' + pair + ')' : pair;
     }
@@ -324,6 +348,7 @@
     const runnerHeading = panel.querySelector('header');
     if (runnerHeading) runnerHeading.hidden = true;
     restoreAnswer(entry.item, session.drafts[entry.item.id]);
+    markNegationControls();
     submitted = Boolean(result?.checked); handled = submitted;
     if (result?.checked) {
       const feedback = panel.querySelector('.exercise-feedback');
@@ -445,10 +470,19 @@
         event.preventDefault(); event.stopImmediatePropagation(); session = core.beginRetry(session); persistSession(); drawStep();
       }
     }, true);
-    panel.addEventListener('click', remember);
+    panel.addEventListener('click', event => {
+      // The runner replaces both token lists when a word moves.
+      if (event.target.closest('.exercise-token')) markNegationControls();
+      remember();
+    });
     panel.addEventListener('submit', event => {
       if (rendering || submitted || !session) { event.preventDefault(); event.stopImmediatePropagation(); return; }
       const entry = session.entries[session.index], value = readAnswer(entry.item);
+      if (entry.chapterId === 'in-negattiv' && entry.item.type === 'order-words' && value.length < entry.item.tokens.length) {
+        event.preventDefault(); event.stopImmediatePropagation();
+        say('[data-study-feedback]', 'Use all the words before checking your sentence.');
+        panel.querySelector('.exercise-order-bank button')?.focus(); return;
+      }
       if (Array.isArray(value) ? !value.length || value.some(answer => !answer) : !String(value).trim()) {
         event.preventDefault(); event.stopImmediatePropagation(); say('[data-study-feedback]', 'Choose or write an answer first.');
         panel.querySelector('input, select, button')?.focus(); return;

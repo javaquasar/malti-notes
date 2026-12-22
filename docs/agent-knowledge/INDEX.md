@@ -22,6 +22,10 @@ Use a fresh task brief with the working directory, target revision, user goal, e
 
 Return the outcome first, then paths or item IDs, checks actually run, failures and the next dependency. Keep raw logs and private inputs out of this directory. When a note disagrees with code, report the discrepancy with a path and symbol. Update the note once the behaviour is confirmed.
 
+## In-Negattiv
+
+See [the negation implementation](grammar-and-vocabulary.md#in-negattiv-pilot) for the example and exercise banks, Review bookmarks, My practice retries and the audio-only prompt.
+
 ## Configuration
 
 Open the trusted Malti Notes repository as the project root. [Codex project agents](https://learn.chatgpt.com/docs/agent-configuration/subagents) live in `.codex/agents/`. The project sets a ceiling of three concurrently open helper threads. The primary agent chooses how many to use. The no-delegation rule for helpers is an instruction. Roles inherit session permissions. Keep global settings and credentials outside the repository.

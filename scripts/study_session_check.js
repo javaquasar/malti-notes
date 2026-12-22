@@ -23,7 +23,8 @@ const chapterFiles = course.levels.flatMap(level => level.chapters.map(chapter =
 const originalSets = chapterFiles.flatMap(chapter => chapter.data.assessmentSets);
 const items = new Map(originalSets.flatMap(set => set.items).map(item => [item.id, item]));
 bank.chapters.forEach(chapter => chapter.patterns.forEach(pattern => [...pattern.variants, pattern.transfer].filter(Boolean).forEach(item => items.set(item.id, item))));
-const fixedSets = [lesson05, contextPractice, contextRepeats, postcardPractice, postcardRepeats, ...synonymSets];
+const negation = read('assets/data/in_negattiv_exercises.json').sets.find(set => set.id === 'in-negattiv');
+const fixedSets = [negation, lesson05, contextPractice, contextRepeats, postcardPractice, postcardRepeats, ...synonymSets];
 fixedSets.flatMap(set => set.items).forEach(item => items.set(item.id, item));
 const wholeCheckIds = new Set([...originalSets.map(set => set.id), ...bank.chapters.map(chapter => chapter.id + '-check'), 'b3-mixed-check', bank.finalSet.id]);
 const key = 'malti_topic_practice_v1';
@@ -282,6 +283,78 @@ async function main() {
     await check('B3 writes only independent pattern results and preserves previous B3 drafts, metadata and SRS', async () => {
       const f = await fixture('b3-pattern-progress');
       try { const page = f.page; await open(page); await level(page, 'b3', bank.chapters[0].id); await start(page); const independent = await submit(page); const state = await stored(page), result = state.b3Revision.core.patterns[independent.skillId][independent.mode]; assert.equal(result.attempts, 1); assert.equal(result.correct, 1); assert.equal(result.spacedSuccesses, 1); await next(page); const beforeHelp = (await stored(page)).b3Revision.core; await page.locator('[data-study-hint]').click(); await submit(page); assert.deepEqual((await stored(page)).b3Revision.core, beforeHelp, 'Helped B3 answers must not earn independent credit'); assert.deepEqual(await axe(page), []); await next(page); await page.locator('[data-study-ask]').click(); assert.deepEqual((await stored(page)).b3Revision.core, beforeHelp); await preserved(page); await capture(page, 'study-b3-task.png'); return { pattern: independent.skillId, mode: independent.mode, independentAttempts: 1, independentSpacedSuccesses: 1 }; } finally { await f.close(); }
+    });
+
+    await check('In-Negattiv compares ten sentences and repeats only the missed form', async () => {
+      const f = await fixture('in-negattiv', { width: 390, hasTouch: true });
+      const { page } = f;
+      try {
+        await page.goto(base + '/in_negattiv.html');
+        await page.locator('[data-bank-item]').first().waitFor();
+        assert.equal(await page.locator('[data-bank-item]').count(), 10);
+        await Promise.all([
+          page.waitForURL(base + '/today.html?level=mixed&topic=in-negattiv'),
+          page.getByRole('link', { name: 'Practise 10 sentences' }).tap()
+        ]);
+        await ready(page);
+        const first = await start(page, 10);
+        const comparison = page.locator('[data-study-negation]');
+        const checkAnswer = page.getByRole('button', { name: 'Check answers', exact: true });
+        for (const { item } of first.entries) {
+          const controls = page.locator('[data-study-exercise] :is(.exercise-choice, .exercise-token, [data-exercise-answer])');
+          assert(await controls.count() > 0);
+          assert(await controls.evaluateAll(nodes => nodes.every(node => node.lang === 'mt')));
+          assert.equal(await comparison.isVisible(), false);
+          assert.equal(await page.locator('[data-study-checked-answer]').isVisible(), false);
+          if (item.type === 'order-words') {
+            await page.locator('.exercise-order-bank button').first().tap();
+            assert(await controls.evaluateAll(nodes => nodes.every(node => node.lang === 'mt')));
+            await checkAnswer.tap();
+            assert.equal(await comparison.isVisible(), false);
+            assert.equal((await current(page)).session.results[item.id], undefined);
+            await page.locator('.exercise-order-answer button').first().tap();
+          }
+          if (item.gameFormat === 'listen') {
+            const controls = page.locator('[data-study-listening]');
+            const field = page.locator('[data-study-exercise] [data-exercise-answer]');
+            await field.fill('Ġanni');
+            for (const voice of ['Grace', 'Joseph']) {
+              await controls.locator('select').selectOption({ label: voice });
+              await controls.locator('[data-word-audio-button]').tap();
+              await page.waitForFunction(folder => {
+                const audio = document.querySelector('[data-word-audio-player]');
+                return audio.currentSrc.includes('/' + folder + '/') && audio.currentTime > 0 && !audio.error;
+              }, voice.toLowerCase());
+              assert.equal(await field.inputValue(), 'Ġanni');
+            }
+          }
+          if (item.id === 'neg-write') await submit(page, false, 'Ma niktebx bil-Malti.');
+          else if (item.id === 'neg-bike') await submit(page, true, 'M’għandix rota');
+          else await submit(page);
+          assert(await comparison.isVisible());
+          assert.equal(await page.locator('[data-study-checked-mt]').innerText(), item.answer);
+          assert.equal(await page.locator('[data-study-checked-en]').innerText(), item.answerTranslation);
+          assert.equal(await comparison.locator('[data-study-affirmative]').innerText(), item.affirmative);
+          const form = await comparison.locator('[data-study-negative-form]').innerText();
+          assert(item.answer.includes(form));
+          for (const [part, text] of Object.entries(item.negativeParts)) {
+            const label = comparison.locator('[data-study-negative-' + part + ']');
+            assert.equal(await label.isVisible(), Boolean(text));
+            assert.equal(await label.textContent(), text);
+          }
+          assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+          await next(page);
+        }
+        await page.locator('[data-study-finish]').waitFor();
+        await reload(page);
+        const repeats = await start(page, 1);
+        assert.equal(repeats.entries[0].item.id, 'neg-write');
+        await submit(page, true, 'Ma niktibx bil-Malti.');
+        await next(page);
+        assert.equal((await stored(page)).studySession.helpQueue.length, 0);
+        await preserved(page);
+        return { questions: 10, voices: 2, repeated: 1 };
+      } finally { await f.close(); }
     });
 
     await check('Lesson 05 grades 12 whole sentences and repeats only missed, assisted or deferred answers', async () => {

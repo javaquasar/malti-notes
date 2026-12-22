@@ -44,11 +44,11 @@ The design remains a proposal until that validation work begins: [multi-language
 
 ### 6. Practise questions, negation and past events in everyday situations
 
-**Status** — Planned. Build stages 1–4 first. Then combine those skills in a detective game and extend practice across the topic library.
+**Status** — Stage 1 is implemented. Stages 2–6 remain planned. Build the first four stages before combining their skills in the detective game.
 
 #### 1. In-Negattiv — Negation
 
-Add a Grammar page that connects the patterns in Verbs Guide and Modals and Needs. Cover present and past verbs, forms of *kien*, possession, modal verbs, *hemm* and negative commands.
+[In-Negattiv](../in_negattiv.html) connects the patterns in Verbs Guide and Modals and Needs. It covers present and past verbs, forms of *kien*, possession, modal verbs, *hemm* and negative commands. See the [pilot notes](agent-knowledge/grammar-and-vocabulary.md#in-negattiv-pilot) for the ten Review examples, ten My practice questions and the two voices used for listening.
 
 - Turn an affirmative sentence into a negative one, choose the correct verb form and repair a mistake.
 - Reorder words to build a negative sentence, turn a command into a prohibition and negate a sentence heard aloud.

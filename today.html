@@ -76,6 +76,7 @@
           <option value="postcard-register" data-level="mixed">Postcards for friends and colleagues</option>
           <option value="describe-and-compare" data-level="mixed">Describe and Compare</option>
           <option value="sib-is-sinonimu" data-level="mixed" lang="mt">Sib is-Sinonimu</option>
+          <option value="in-negattiv" data-level="mixed" lang="mt">In-Negattiv</option>
           </select></label>
           <p>Started sessions stay saved when you switch topics.</p>
           <a class="action-link" data-study-reference href="./course_path.html">Full topic reference</a>
@@ -102,7 +103,7 @@
         <p lang="mt"><span data-study-incorrect-before></span><mark data-study-incorrect-word></mark><span data-study-incorrect-after></span></p>
       </div>
       <div class="info-card" data-study-checked-answer hidden>
-        <strong>Correct answer</strong>
+        <strong data-study-checked-title>Correct answer</strong>
         <p lang="mt" data-study-checked-mt></p>
         <p lang="en" data-study-checked-en></p>
         <div class="toolbar-row" data-study-checked-audio-for="describe-and-compare" hidden>
@@ -115,6 +116,16 @@
           </label>
           <button class="action-button" type="button" data-word-audio-button data-word-audio-source="[data-study-checked-mt]" disabled>Play audio</button>
         </div>
+      </div>
+      <div class="study-contrast" data-study-negation hidden>
+        <p>Affirmative <span lang="mt" data-study-affirmative></span></p>
+        <p>Negative form <strong lang="mt" data-study-negative-form></strong></p>
+        <div class="toolbar-row">
+          <span>Particle <mark lang="mt" data-study-negative-prefix></mark></span>
+          <span>Stem <mark lang="mt" data-study-negative-stem></mark></span>
+          <span>Ending <mark lang="mt" data-study-negative-ending></mark></span>
+        </div>
+        <p data-study-change-note></p>
       </div>
       <div class="toolbar-row">
         <button class="action-button" type="button" data-study-hint aria-controls="study-help" aria-expanded="false">Hint</button>
@@ -178,6 +189,7 @@
           <option value="postcard-register" data-level="mixed">Postcards for friends and colleagues</option>
           <option value="describe-and-compare" data-level="mixed">Describe and Compare</option>
           <option value="sib-is-sinonimu" data-level="mixed" lang="mt">Sib is-Sinonimu</option>
+          <option value="in-negattiv" data-level="mixed" lang="mt">In-Negattiv</option>
           </select></label>
           <button class="action-button" type="button" data-study-assign>Use this topic</button>
           <p role="status" data-study-assignment-status></p>

@@ -1,0 +1,239 @@
+{
+  "schemaVersion": 2,
+  "source": {
+    "kind": "site",
+    "page": "in_negattiv.html"
+  },
+  "topic": "In-Negattiv",
+  "sets": [
+    {
+      "id": "in-negattiv",
+      "sourcePage": "in_negattiv.html#practice",
+      "title": "In-Negattiv",
+      "passPercent": 80,
+      "items": [
+        {
+          "id": "neg-milk",
+          "type": "multiple-choice",
+          "assessmentMode": "recognition",
+          "sourcePage": "in_negattiv.html#practice",
+          "prompt": "Choose the negative of “Inħobb il-ħalib.”",
+          "affirmative": "Inħobb il-ħalib.",
+          "choices": [
+            "Ma nħobb il-ħalib.",
+            "Ma nħobbx il-ħalib.",
+            "Ma tħobbx il-ħalib."
+          ],
+          "answer": "Ma nħobbx il-ħalib.",
+          "answerTranslation": "I don't like milk.",
+          "negativeParts": {
+            "prefix": "Ma ",
+            "stem": "nħobb",
+            "ending": "x"
+          },
+          "changeNote": "Inħobb → nħobb after ma",
+          "explanation": "Keep the subject as “I”. Use ma before nħobb and attach x to the verb.",
+          "hint": "Look for a negative marker on each side of the verb."
+        },
+        {
+          "id": "neg-write",
+          "type": "fill-blank",
+          "assessmentMode": "production",
+          "sourcePage": "in_negattiv.html#practice",
+          "prompt": "Rewrite “Nikteb bil-Malti.” in the negative. Write the whole sentence.",
+          "affirmative": "Nikteb bil-Malti.",
+          "answer": "Ma niktibx bil-Malti.",
+          "answerTranslation": "I don't write in Maltese.",
+          "negativeParts": {
+            "prefix": "Ma ",
+            "stem": "niktib",
+            "ending": "x"
+          },
+          "changeNote": "nikteb → niktib before x",
+          "explanation": "The second vowel changes from e to i. Keep bil-Malti after the verb.",
+          "hint": "Check the vowel just before the last b.",
+          "errorFocus": [
+            "niktebx"
+          ]
+        },
+        {
+          "id": "neg-valletta",
+          "type": "order-words",
+          "assessmentMode": "production",
+          "sourcePage": "in_negattiv.html#practice",
+          "prompt": "Build the negative of “Pawlu mar il-Belt.”",
+          "affirmative": "Pawlu mar il-Belt.",
+          "tokens": [
+            "Pawlu",
+            "ma",
+            "marx",
+            "il-Belt."
+          ],
+          "answer": "Pawlu ma marx il-Belt.",
+          "answerTranslation": "Pawlu didn't go to Valletta.",
+          "negativeParts": {
+            "prefix": "ma ",
+            "stem": "mar",
+            "ending": "x"
+          },
+          "changeNote": "mar keeps its vowel",
+          "explanation": "Put ma after Pawlu. Attach x to mar and keep the place at the end.",
+          "hint": "Start with the person and finish with the destination."
+        },
+        {
+          "id": "neg-home",
+          "type": "fill-blank",
+          "assessmentMode": "production",
+          "sourcePage": "in_negattiv.html#practice",
+          "prompt": "Fix the verb in “Rita ma kienetx id-dar.” Write the complete corrected sentence.",
+          "affirmative": "Rita kienet id-dar.",
+          "answer": "Rita ma kinitx id-dar.",
+          "answerTranslation": "Rita wasn't at home.",
+          "negativeParts": {
+            "prefix": "ma ",
+            "stem": "kinit",
+            "ending": "x"
+          },
+          "changeNote": "kienet → kinit before x",
+          "explanation": "Rita takes the feminine past form. Kienet becomes ma kinitx.",
+          "hint": "Keep the t that marks the feminine form.",
+          "errorFocus": [
+            "kienetx"
+          ]
+        },
+        {
+          "id": "neg-bike",
+          "type": "fill-blank",
+          "assessmentMode": "production",
+          "sourcePage": "in_negattiv.html#practice",
+          "prompt": "Rewrite “Għandi rota.” in the negative. Keep rota.",
+          "affirmative": "Għandi rota.",
+          "answer": "M'għandix rota.",
+          "answerTranslation": "I don't have a bike.",
+          "negativeParts": {
+            "prefix": "M'",
+            "stem": "għandi",
+            "ending": "x"
+          },
+          "changeNote": "ma → m' before għ",
+          "explanation": "Join the shortened marker to għandi with an apostrophe. Write x at the end of the verb.",
+          "hint": "The negative marker loses its vowel before għ."
+        },
+        {
+          "id": "neg-permission",
+          "type": "multiple-choice",
+          "assessmentMode": "recognition",
+          "sourcePage": "in_negattiv.html#practice",
+          "prompt": "Choose the negative of “Nista' niġi llum.”",
+          "affirmative": "Nista' niġi llum.",
+          "choices": [
+            "Ma nista' niġix llum.",
+            "Ma tistax tiġi llum.",
+            "Ma nistax niġi llum."
+          ],
+          "answer": "Ma nistax niġi llum.",
+          "answerTranslation": "I can't come today.",
+          "negativeParts": {
+            "prefix": "Ma ",
+            "stem": "nista",
+            "ending": "x"
+          },
+          "changeNote": "nista' → nista before x",
+          "explanation": "Negate the modal. Its final apostrophe disappears before x. The second verb stays niġi.",
+          "hint": "Change the word that expresses ability."
+        },
+        {
+          "id": "neg-fridge",
+          "type": "order-words",
+          "assessmentMode": "production",
+          "sourcePage": "in_negattiv.html#practice",
+          "prompt": "Build the negative of “Hemm ħalib fil-friġġ.”",
+          "affirmative": "Hemm ħalib fil-friġġ.",
+          "tokens": [
+            "M'hemmx",
+            "ħalib",
+            "fil-friġġ."
+          ],
+          "answer": "M'hemmx ħalib fil-friġġ.",
+          "answerTranslation": "There's no milk in the fridge.",
+          "negativeParts": {
+            "prefix": "M'",
+            "stem": "hemm",
+            "ending": "x"
+          },
+          "changeNote": "hemm → m'hemmx",
+          "explanation": "Use m'hemmx for “there isn't” or “there aren't”. The place stays at the end.",
+          "hint": "Start with the expression for “there isn't”."
+        },
+        {
+          "id": "neg-window",
+          "type": "fill-blank",
+          "assessmentMode": "production",
+          "sourcePage": "in_negattiv.html#practice",
+          "prompt": "Tell one person not to open the window. Change “Iftaħ it-tieqa!” into a prohibition.",
+          "affirmative": "Iftaħ it-tieqa!",
+          "answer": "Tiftaħx it-tieqa!",
+          "answerTranslation": "Don't open the window!",
+          "negativeParts": {
+            "prefix": "",
+            "stem": "Tiftaħ",
+            "ending": "x"
+          },
+          "changeNote": "Iftaħ → tiftaħ before x",
+          "explanation": "Use the form for “you” with x. Leave out ma in a direct prohibition.",
+          "hint": "Use the singular form that starts with t.",
+          "errorFocus": [
+            "ma",
+            "iftaħx"
+          ]
+        },
+        {
+          "id": "neg-letter",
+          "type": "multiple-choice",
+          "assessmentMode": "recognition",
+          "sourcePage": "in_negattiv.html#practice",
+          "prompt": "Lara kitbet ittra. Which correction keeps Lara as the subject and says she didn't write a letter?",
+          "affirmative": "Lara kitbet ittra.",
+          "choices": [
+            "Lara ma kitbitx ittra.",
+            "Lara ma kitbetx ittra.",
+            "Lara ma kitibx ittra."
+          ],
+          "answer": "Lara ma kitbitx ittra.",
+          "answerTranslation": "Lara didn't write a letter.",
+          "negativeParts": {
+            "prefix": "ma ",
+            "stem": "kitbit",
+            "ending": "x"
+          },
+          "changeNote": "kitbet → kitbit before x",
+          "explanation": "Use kitbitx for “she didn't write”. Kitibx would refer to “he”.",
+          "hint": "The feminine past tense keeps its final t before x."
+        },
+        {
+          "id": "neg-car",
+          "type": "fill-blank",
+          "assessmentMode": "production",
+          "sourcePage": "in_negattiv.html#practice",
+          "prompt": "Listen to the sentence. Write the whole sentence in the negative, keeping the name and word order.",
+          "affirmative": "Ġanni mar jixtri karozza.",
+          "gameFormat": "listen",
+          "cue": {
+            "maltese": "Ġanni mar jixtri karozza.",
+            "english": "Ġanni went to buy a car."
+          },
+          "answer": "Ġanni ma marx jixtri karozza.",
+          "answerTranslation": "Ġanni didn't go to buy a car.",
+          "negativeParts": {
+            "prefix": "ma ",
+            "stem": "mar",
+            "ending": "x"
+          },
+          "changeNote": "mar → ma marx",
+          "explanation": "Negate the past verb mar. The second verb, jixtri, still tells us what Ġanni went to do.",
+          "hint": "Change only the first verb. Keep the name and the rest of the sentence."
+        }
+      ]
+    }
+  ]
+}

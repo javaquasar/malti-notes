@@ -35,6 +35,10 @@
             id: 'sib-is-sinonimu', levelId: 'mixed', levelLabel: 'Mixed practice',
             title: 'Sib is-Sinonimu', repeatSetId: 'sib-is-sinonimu-repeat',
             practiceFile: './assets/data/synonym_game_exercises.json', sourcePage: 'homonyms_synonyms.html#synonyms'
+        }),
+        Object.freeze({
+            id: 'in-negattiv', levelId: 'mixed', levelLabel: 'Mixed practice', title: 'In-Negattiv',
+            practiceFile: './assets/data/in_negattiv_exercises.json', sourcePage: 'in_negattiv.html#practice'
         })
     ]);
     const ROUTE_IDS = Object.freeze(['b1', 'b2', 'b3', ...new Set(PRACTICE_ROUTES.map(route => route.levelId))]);
