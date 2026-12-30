@@ -28,7 +28,15 @@ Each distinct role gets its allowance once. The total varies with the selected s
 
 Open the trusted repository as the Codex project root. Inspect [the project hook](../../.codex/hooks.json) and [collector](../../scripts/agent_metrics.js). In Codex CLI use `/hooks` to review and trust the project's Stop command. Review any later command change before enabling it. Project trust and hook trust are separate. See [Codex hooks](https://learn.chatgpt.com/docs/hooks).
 
-At Stop the command reads local session metadata and writes one aggregate JSON file per root turn under `artifacts/agent-metrics/`. Git ignores this directory and the release builder only packages site files. The collector uses Node.js and Git, writes no prompts, responses, commands, file paths, raw identifiers or audio, and sends nothing over the network. The filename is a digest of the local thread and turn IDs. Keep individual files local. Share only anonymized summaries.
+At Stop the command reads local session metadata and writes one aggregate JSON file per root turn under `artifacts/agent-metrics/`. Git ignores this directory and the release builder only packages site files. The collector uses Node.js, writes no prompts, responses, commands, file paths, raw identifiers or audio, and sends nothing over the network. The filename is a digest of the local thread and turn IDs. Keep individual files local. Share only anonymized summaries.
+
+## Check the first call
+
+Run `npm run agents:start` near the beginning of a substantial task, before broad reads or delegation. In an active Malti Notes chat opened elsewhere use `npm run agents:start -- --current` from the checkout. This compact command refreshes the same report as `agents:metrics`. The first inference has already spent tokens by the time the command runs. It cannot change the loaded context or detect a threshold between checks.
+
+For release work append `--release simple`, `--release standard` or `--release complex` after the npm separator on either command. For example, `npm run agents:start -- --current --release simple` selects 15,000 tokens. Standard and complex releases target 35,000 and 60,000 respectively. This separate target covers the combined usage of the entire root turn and all observed helpers. It leaves team mode and role budgets unchanged. Later checks and Stop retain the selection for that turn. Supply another tier to correct it.
+
+If the primary's first call alone uses at least half the smaller applicable target, the compact command advises keeping reads narrow. At 80% and 100% the stronger advisories take priority. Both commands and the existing Stop hook check role, combined and selected release targets without blocking work. Check again at handoffs. For a new subject start a fresh chat and pass only the necessary evidence.
 
 ## Commands
 
@@ -42,6 +50,8 @@ Use `npm.cmd` on Windows if PowerShell blocks `npm`. Run from the checkout.
 ## Reading the report
 
 - `used = input - cached + output`. Reasoning is included in output. Cached input remains visible separately. The unit is a token count, not a price or subscription percentage.
+- `firstCall` shows input, cached input, uncached input, output and used tokens for the first observed response per participating thread in this task. It uses the first nonempty usage record and falls back to its cumulative snapshot if per-response usage is unavailable. This includes instructions, history and the request. It cannot isolate their individual costs. A late first snapshot may already include several calls.
+- Role and total rows sum these first calls across distinct threads. Follow-ups within the same root turn count toward `subsequentUsed = used - firstCall.used`. Startup is already part of `used`. Missing or inconsistent snapshots can leave the breakdown unavailable. Treat partial reports as provisional.
 - The collector reads the latest cumulative `turn_token_usage` from local `token_usage_record` events. It uses task boundaries, parent IDs, root turn IDs and recorded subagent activities to select helper work, including follow-ups on reused threads. The transcript format can change. Run the tests and verify a known task after a Codex upgrade.
 - The mode reflects observed helper threads. Targets sum distinct observed roles. A task suffix such as `malti_reviewer_law` counts toward the same budget as `malti_reviewer`. An unidentified role or missing helper makes the combined target unavailable. Check `partial` and `missing` before comparing tasks. Unavailable or incompatible logs can prevent measurement. The hook reports problems without blocking completion.
 - `checkpoint` covers an active task. `stop` is the snapshot available at the Stop event, which may precede the last write. For a final comparison refresh by turn ID after completion and require `complete` with `partial=false`. A refresh replaces the same report. Elapsed time uses the root task duration. Helper durations may overlap.

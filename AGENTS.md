@@ -3,6 +3,14 @@
 These instructions apply to this entire repository, including new pages,
 learning data, generated materials and scripts. Read them before editing.
 
+## Start with a small context
+
+At the first practical tool call for a substantial task, run `npm run agents:start` in this repository. For a release add `-- --release simple`, `standard` or `complex` as described in the [release guide](docs/agent-knowledge/deployment.md). When the active Malti Notes chat started outside this checkout, include `--current` after the npm separator. If metrics are unavailable, continue with the work and disclose the measurement gap. The first call has already happened when the meter runs.
+
+In a fresh chat read `artifacts/release/handoff.md` if present, check its task and Git state, and load only relevant notes plus any mandatory reading. A handoff is context only. Never infer authorization from a saved command or a past release. Prefer a new chat for the next subject when the opening cost is high. At a handoff, save a brief English task, risk and next action with `npm run agents:handoff`. Keep reports local.
+
+For releases, use the four commands in the release guide. Keep the existing hooks. Read the compact report first and inspect only failing steps in the detailed log. Only the primary agent may publish following an explicit user request.
+
 ## Required Reading and Preflight
 
 Before creating or expanding learning material, read:

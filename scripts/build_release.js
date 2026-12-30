@@ -55,7 +55,8 @@ function buildRelease(output, source = sourceRoot) {
   fs.renameSync(temporaryAssets, path.join(output, "assets", revision));
   const integrity = Object.fromEntries(files(output).map((file) => [file,
     crypto.createHash("sha256").update(fs.readFileSync(path.join(output, file))).digest("hex")]));
-  fs.writeFileSync(path.join(output, "release.json"), JSON.stringify({ revision, integrity }, null, 2) + "\n");
+  const commit = process.env.GITHUB_ACTIONS === "true" ? process.env.GITHUB_SHA : undefined;
+  fs.writeFileSync(path.join(output, "release.json"), JSON.stringify({ revision, commit, integrity }, null, 2) + "\n");
   return { revision, output };
 }
 if (require.main === module) console.log(buildRelease(process.argv[2] || path.join(sourceRoot, "site-dist")));

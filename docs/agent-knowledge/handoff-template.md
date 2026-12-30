@@ -15,6 +15,8 @@ Return    <decision, paths, unresolved risks and next dependency>
 
 ## Handoff
 
+For a new chat, use `npm run agents:handoff -- --task "..." --risk "..." --next "..."` to write the local summary in `artifacts/release/handoff.md`. See [release and handoff commands](deployment.md). Do not paste raw logs or private data into the notes.
+
 ```text
 Result    <done, partial or blocked, plus one sentence>
 Changed   <paths, public symbols or stable item IDs>

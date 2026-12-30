@@ -97,19 +97,64 @@ test('missing data, wrong parent and unknown roles cannot show a clean budget', 
   await assert.rejects(report(),/outside/);
 });
 
-test('Stop emits JSON, stays local and does not block when data is missing', t => {
+test('first observed response per thread stays inside cumulative totals across follow-ups', async t => {
+  const { write, report } = fixture(t);
+  const observed = usage(150);
+  observed.payload.usage = usage().payload.turn_token_usage;
+  write(1,[start(),usage(0,0,0),observed,usage(500,200,40),helper(3),helper(4),finish()]);
+  write(3,[start(id(7),turn),usage(),usage(),usage(200),finish(),start(id(8),turn),usage(),finish()]);
+  write(4,[start(id(9),turn),usage(),finish()]);
+  const r = await report();
+  assert.deepEqual(r.roles.primary.firstCall,{input:100,cached:70,uncached:30,output:15,used:45});
+  assert.equal(r.roles.primary.subsequentUsed,295);
+  assert.equal(r.roles['malti-reviewer'].firstCall.used,90);
+  assert.equal(r.roles['malti-reviewer'].subsequentUsed,145);
+  assert.equal(r.total.firstCall.used,135);
+  assert.equal(r.total.subsequentUsed,440);
+  assert.equal(r.total.used,575);
+  write(1,[start(),usage(200),usage(),finish()]);
+  const inconsistent = await report();
+  assert.equal(inconsistent.partial,true);
+  assert.equal(inconsistent.total.subsequentUsed,null);
+});
+
+function cliFixture(t) {
   const { write, dir } = fixture(t);
   const local = path.join(dir,'scripts');
   fs.mkdirSync(local);
   for (const file of ['agent_metrics.js','agent_policy.json']) fs.copyFileSync(path.join(__dirname,file),path.join(local,file));
+  const cli = (args, input) => spawnSync(process.execPath,[path.join(local,'agent_metrics.js'),...args],{
+    input,env:{ ...process.env,CODEX_HOME:dir,CODEX_THREAD_ID:thread },encoding:'utf8'
+  });
+  return { write,dir,cli };
+}
+
+test('external start is explicit, compact and carries release targets to reports', t => {
+  const { write, cli } = cliFixture(t);
+  write(1,[start(),usage(8600,600,0)]);
+  assert.equal(cli(['start']).status,1);
+  assert.equal(cli(['start','--current','--thread',thread]).status,1);
+  assert.equal(cli(['start','--current','--release','constructor']).status,1);
+  const result = cli(['start','--current','--release','simple']);
+  assert.equal(result.status,0);
+  assert.match(result.stdout,/first input 8600 cached 600 uncached 8000 used 8000 .*later 0/);
+  assert.match(result.stdout,/at least half/);
+  assert.doesNotMatch(result.stdout,/Issues|missing helpers|compactions/);
+  write(1,[start(),usage(8600,600,0),usage(12600,600,0),finish()]);
+  const refreshed = cli(['report','--current']);
+  assert.equal(refreshed.status,0);
+  assert.match(refreshed.stdout,/release simple 12000\/15000 warning/);
+  assert.match(refreshed.stdout,/release >=80%/);
+  assert.match(cli(['report','--current','--release','complex']).stdout,/12000\/60000 within/);
+});
+
+test('Stop emits JSON, stays local and does not block when data is missing', t => {
+  const { write, dir, cli } = cliFixture(t);
   const config = JSON.parse(fs.readFileSync(path.join(project,'.codex','hooks.json'),'utf8'));
   const hook = config.hooks.Stop[0].hooks[0];
   assert.match(hook.command,/scripts\/agent_metrics\.js" hook$/);
   const invoke = (session_id, cwd = dir) => {
-    const result = spawnSync(process.execPath,[path.join(local,'agent_metrics.js'),'hook'],{
-      input:JSON.stringify({ session_id, turn_id:turn,cwd,hook_event_name:'Stop',last_assistant_message:'private' }),
-      env:{ ...process.env,CODEX_HOME:dir },encoding:'utf8'
-    });
+    const result = cli(['hook'], JSON.stringify({ session_id, turn_id:turn,cwd,hook_event_name:'Stop',last_assistant_message:'private' }));
     assert.equal(result.status,0);
     return JSON.parse(result.stdout);
   };
@@ -121,4 +166,11 @@ test('Stop emits JSON, stays local and does not block when data is missing', t =
   const raw=fs.readFileSync(path.join(folder,fs.readdirSync(folder)[0]),'utf8');
   assert(!raw.includes('private'));
   assert.equal(JSON.parse(raw).phase,'stop');
+  assert.equal(cli(['start','--release','standard']).status,0);
+  write(1,[start(),{type:'turn_context',payload:{cwd:dir}},usage(35000,0,0),helper(3)]);
+  write(3,[start(id(5),turn),usage(16000,0,0),finish()]);
+  const warning = invoke(thread).systemMessage;
+  assert.match(warning,/release >=100%/);
+  assert.match(warning,/malti-reviewer >=80%/);
+  assert.doesNotMatch(warning,/primary >=/);
 });

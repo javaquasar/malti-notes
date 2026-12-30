@@ -52,15 +52,30 @@ function safeRole(label) {
     && (name === role || name.startsWith(role + '-'))) || 'other';
 }
 
-const fields = ['input', 'cached', 'output', 'calls', 'compactions'];
+const tokenFields = ['input', 'cached', 'output'];
+const fields = [...tokenFields, 'calls', 'compactions'];
+function tokens(u) {
+  if (!u || ![u.input_tokens, u.cached_input_tokens, u.output_tokens].every(n => Number.isSafeInteger(n) && n >= 0)
+    || u.input_tokens < u.cached_input_tokens) return null;
+  return { input: u.input_tokens, cached: u.cached_input_tokens, output: u.output_tokens };
+}
 const zeros = () => Object.fromEntries(fields.map(key => [key, 0]));
 function add(target, row) {
   for (const key of fields) target[key] += row[key];
+  if (row.firstCall) {
+    target.firstCall ??= { input: 0, cached: 0, output: 0 };
+    for (const key of tokenFields) target.firstCall[key] += row.firstCall[key];
+  }
+}
+function measured(counts) {
+  const uncached = counts.input - counts.cached;
+  return { ...counts, uncached, used: uncached + counts.output };
 }
 function summarize(counts, target) {
-  const uncached = counts.input - counts.cached;
-  const used = uncached + counts.output;
-  return { ...counts, uncached, used, target, status: status(used, target) };
+  const usage = measured(counts);
+  const firstCall = counts.firstCall ? measured(counts.firstCall) : null;
+  return { ...usage, firstCall, subsequentUsed: firstCall ? usage.used - firstCall.used : null,
+    target, status: status(usage.used, target) };
 }
 
 // Use one cumulative snapshot per turn. token_count events can duplicate usage
@@ -112,13 +127,14 @@ async function scan(file, thread, requested, parent = null) {
     if (event.type === 'turn_context') {
       row.cwd = p.cwd;
     } else if (event.type === 'token_usage_record') {
-      const u = p.turn_token_usage;
-      if (!u || ![u.input_tokens, u.cached_input_tokens, u.output_tokens].every(n => Number.isSafeInteger(n) && n >= 0)
-        || u.input_tokens < u.cached_input_tokens) { partial = true; continue; }
-      row.input = u.input_tokens;
-      row.cached = u.cached_input_tokens;
-      row.output = u.output_tokens;
+      const cumulative = tokens(p.turn_token_usage);
+      if (!cumulative) { partial = true; continue; }
+      Object.assign(row, cumulative);
       row.metered = true;
+      // A follow-up on an existing helper belongs entirely to subsequent work.
+      if (row === turns.values().next().value && !row.firstCall && (row.input || row.output)) {
+        row.firstCall = tokens(p.usage) ?? cumulative;
+      }
     } else if (event.type === 'response_item' && ['function_call','custom_tool_call','web_search_call'].includes(p.type)) {
       row.calls++;
     } else if (event.type === 'event_msg' && p.type === 'item_completed' && p.item?.type === 'SubAgentActivity') {
@@ -137,6 +153,11 @@ async function scan(file, thread, requested, parent = null) {
   const counts = zeros();
   let elapsedMs = 0, issues = null, completed = true;
   for (const row of turns.values()) {
+    if (row.firstCall && (row.firstCall.cached > row.cached || row.firstCall.output > row.output
+      || row.firstCall.input - row.firstCall.cached > row.input - row.cached)) {
+      partial = true;
+      row.firstCall = null;
+    }
     add(counts, row);
     if (!row.metered) partial = true;
     if (!row.completed) completed = false;
@@ -146,7 +167,7 @@ async function scan(file, thread, requested, parent = null) {
   return { scoped: inProject(turns.get(selected)?.cwd), selected, helpers, counts, elapsedMs, partial, completed, issues, role: safeRole(meta.agent_role) };
 }
 
-async function collect({ sessions, thread, turn, output, found, fixed, current = false, hook = false }) {
+async function collect({ sessions, thread, turn, output, found, fixed, release, current = false, hook = false }) {
   const file = locate(sessions, thread);
   if (!file) throw Error('Cannot locate the current Codex thread. Supply --thread and --turn for a local rollout.');
   const main = await scan(file, thread, turn);
@@ -187,6 +208,10 @@ async function collect({ sessions, thread, turn, output, found, fixed, current =
   const dest = path.join(output, key + '.json');
   const previous = fs.existsSync(dest) ? JSON.parse(fs.readFileSync(dest, 'utf8')) : {};
   if (previous.phase === 'complete' && !main.completed) throw Error('A complete snapshot already exists');
+  const tier = release ?? previous.release?.tier;
+  if (tier !== undefined && !Object.hasOwn(policy.releaseTargets, tier)) {
+    throw Error('Choose --release simple, standard or complex');
+  }
   const manual = found !== undefined || fixed !== undefined || previous.manual === true;
   const issues = manual ? {
     found: found ?? previous.issues?.found ?? review?.found ?? null,
@@ -203,10 +228,31 @@ async function collect({ sessions, thread, turn, output, found, fixed, current =
     phase: main.completed ? 'complete' : hook ? 'stop' : 'checkpoint',
     elapsedMs: main.elapsedMs, manual, issues, total: summarize(total, missing || rows.has('other') ? null : target), roles
   };
+  if (tier) {
+    const { used } = report.total;
+    const target = policy.releaseTargets[tier];
+    report.release = { tier, used, target, status: status(used, target) };
+  }
   const temp = path.join(output, '.' + randomUUID() + '.tmp');
   fs.writeFileSync(temp, JSON.stringify(report, null, 2) + '\n', { mode: 0o600, flag: 'wx' });
   fs.renameSync(temp, dest);
   return { key, report };
+}
+
+function advisories(report) {
+  const checks = { ...report.roles };
+  if (report.helpers) checks.total = report.total;
+  if (report.release) checks.release = report.release;
+  const messages = [];
+  for (const [label, row] of Object.entries(checks)) {
+    if (row.status === 'warning') messages.push(label + ' >=80%: narrow reads and reuse evidence.');
+    if (row.status === 'at-or-over') messages.push(label + ' >=100%: reassess scope, keep required checks and report overruns.');
+  }
+  return messages;
+}
+
+function progress(row) {
+  return row.used + '/' + (row.target ?? '?') + ' ' + row.status;
 }
 
 async function run([action, ...args]) {
@@ -215,7 +261,7 @@ async function run([action, ...args]) {
     return;
   }
   const hook = action === 'hook';
-  if (!hook && action !== 'report') throw Error('Choose plan or report');
+  if (!hook && action !== 'report' && action !== 'start') throw Error('Choose plan, start or report');
   const options = {};
   if (hook) {
     const event = JSON.parse(fs.readFileSync(0, 'utf8').replace(/^\uFEFF/, ''));
@@ -228,7 +274,7 @@ async function run([action, ...args]) {
       const flag = args.shift();
       if (flag === '--current') { options.current = true; continue; }
       const value = args.shift();
-      if (!['--thread','--turn','--found','--fixed'].includes(flag) || !value) throw Error('Invalid report option');
+      if (!['--thread','--turn','--found','--fixed','--release'].includes(flag) || !value) throw Error('Invalid report option');
       options[flag.slice(2)] = ['--fixed','--found'].includes(flag) ? Number(value) : value;
     }
   }
@@ -238,16 +284,32 @@ async function run([action, ...args]) {
     sessions: path.join(home, 'sessions'), output: path.join(project, 'artifacts', 'agent-metrics'),
     thread: process.env.CODEX_THREAD_ID, ...options, hook
   });
+  const advice = advisories(report);
   if (hook) {
-    console.log(JSON.stringify(report.partial ? { systemMessage: 'Malti Notes metrics incomplete. See npm run agents:metrics.' } : {}));
+    if (report.partial) advice.unshift('Malti Notes metrics incomplete. See npm run agents:metrics.');
+    console.log(JSON.stringify(advice.length ? { systemMessage: advice.join(' ') } : {}));
     return;
   }
-  console.log(key, report.mode, report.phase, report.partial ? 'INCOMPLETE' : '', 'missing helpers:', report.missing);
-  for (const [role, r] of Object.entries({ ...report.roles, total: report.total })) {
-    console.log(role, r.used + '/' + (r.target ?? '?'), r.status, 'cached', r.cached,
-      'calls', r.calls, 'compactions', r.compactions, Math.round((r.elapsedMs ?? report.elapsedMs) / 1000) + 's');
+  const compact = action === 'start';
+  if (!compact || report.partial) {
+    console.log(key, report.mode, report.phase, report.partial ? 'INCOMPLETE' : '', 'missing helpers:', report.missing);
   }
-  console.log('Issues', report.issues);
+  const rows = { ...report.roles, total: report.total };
+  for (const [role, r] of Object.entries(rows)) {
+    if (compact && role !== 'primary' && !(role === 'total' && report.helpers)) continue;
+    const f = r.firstCall;
+    const first = f ? 'input ' + f.input + ' cached ' + f.cached + ' uncached ' + f.uncached + ' used ' + f.used : 'pending';
+    const detail = compact ? [] : ['cached', r.cached, 'calls', r.calls, 'compactions', r.compactions,
+      Math.round((r.elapsedMs ?? report.elapsedMs) / 1000) + 's'];
+    console.log(role, progress(r), '| first', first, '| later', r.subsequentUsed ?? '?', ...detail);
+  }
+  if (report.release) console.log('release', report.release.tier, progress(report.release));
+  if (!compact) console.log('Issues', report.issues);
+  const primary = report.roles.primary;
+  if (compact && !advice.length && primary.firstCall?.used >= Math.min(primary.target, report.release?.target ?? Infinity) / 2) {
+    console.log('First call used at least half the budget. Keep reads narrow and use a fresh chat for the next subject.');
+  }
+  for (const message of advice) console.log(message);
   if (report.partial) process.exitCode = 1;
 }
 

@@ -6,6 +6,7 @@ Use the [repository instructions](../../AGENTS.md) for gates and the [roadmap](.
 
 | Need | Start here |
 | --- | --- |
+| Prepare, validate, publish, verify or resume a release | [Release pipeline and local handoff](deployment.md) |
 | Select roles, budget or measure a task | [Agent metrics](agent-metrics.md) |
 | Define scope and return evidence | [Handoff template](handoff-template.md) |
 | Find an existing topic or data bank | [Content inventory](content-inventory.md) |
