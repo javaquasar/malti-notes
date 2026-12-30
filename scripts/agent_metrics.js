@@ -47,7 +47,9 @@ function locate(sessions, id) {
 
 function safeRole(label) {
   const name = String(label || '').split('/').pop().replaceAll('_', '-');
-  return name.startsWith('malti-') && Object.hasOwn(policy.budgets, name) ? name : 'other';
+  // A role can have a task suffix when the parent thread already used the base name.
+  return Object.keys(policy.budgets).find(role => role.startsWith('malti-')
+    && (name === role || name.startsWith(role + '-'))) || 'other';
 }
 
 const fields = ['input', 'cached', 'output', 'calls', 'compactions'];

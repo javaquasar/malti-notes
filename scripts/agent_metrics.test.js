@@ -53,11 +53,12 @@ test('isolate turns, compaction, duplicate counters, private text and retry writ
   write(1,[start(id(7)),usage(9999),finish(),start(),usage(),usage(),event('token_count'),
     { type:'compacted', payload:{ message:'private' } },
     { type:'response_item', payload:{ type:'function_call', arguments:'private' } },
-    helper(3),helper(3),finish('private'),{type:'response_item',payload:{type:'function_call'}},
+    helper(3,'malti_reviewer_law'),helper(3,'malti_reviewer_law'),finish('private'),{type:'response_item',payload:{type:'function_call'}},
     start(id(9)),usage(120),finish()]);
   write(3,[start(id(4),id(7)),usage(6000),finish(),start(id(5),turn),usage(),finish('Review counts: found=2 fixed=1')]);
   const r = await report();
   assert.equal(r.total.used,90);
+  assert.equal(r.roles['malti-reviewer'].used,45);
   assert.deepEqual([r.helpers,r.total.calls,r.total.compactions,r.elapsedMs],[1,1,1,750]);
   assert.equal(r.issues.found,2);
   assert.equal((await report({ fixed:2 })).issues.fixed,2);
