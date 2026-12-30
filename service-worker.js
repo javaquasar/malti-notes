@@ -1,5 +1,5 @@
 const CACHE_PREFIX = "malti-notes-";
-const CACHE_NAME = `${CACHE_PREFIX}fae6e61812db`;
+const CACHE_NAME = `${CACHE_PREFIX}faf4de5969ab`;
 const CORE_ASSETS = [
     "./",
     "./about_me.html",
@@ -32,6 +32,7 @@ const CORE_ASSETS = [
     "./hobbies_future.html",
     "./home_furniture.html",
     "./homonyms_synonyms.html",
+    "./il_ligi.html",
     "./impactful_people.html",
     "./imperative_verbs.html",
     "./in_negattiv.html",
@@ -112,6 +113,7 @@ const CORE_ASSETS = [
     "./assets/js/game-audio.js",
     "./assets/js/grammar-path.js",
     "./assets/js/home-compact-toggle.js",
+    "./assets/js/il-ligi.js",
     "./assets/js/init-verbs-course-bank.js",
     "./assets/js/knowledge-map.js",
     "./assets/js/learning-content.js",
@@ -198,6 +200,8 @@ const CORE_ASSETS = [
     "./assets/data/homonyms_synonyms_examples.json",
     "./assets/data/opposites_examples.json",
     "./assets/data/comparisons_examples.json",
+    "./assets/data/il_ligi_examples.json",
+    "./assets/data/il_ligi_exercises.json",
     "./assets/data/in_negattiv_examples.json",
     "./assets/data/in_negattiv_exercises.json",
     "./assets/data/describe_compare_exercises.json",
@@ -1266,6 +1270,7 @@ const LAZY_ASSETS = [
     "./assets/data/health_doctor.json",
     "./assets/data/hobbies_future.json",
     "./assets/data/home_furniture.json",
+    "./assets/data/il_ligi.json",
     "./assets/data/introductions_alphabet.json",
     "./assets/data/modals_needs.json",
     "./assets/data/numbers_calendar_time.json",

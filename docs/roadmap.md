@@ -44,7 +44,7 @@ The design remains a proposal until that validation work begins: [multi-language
 
 ### 6. Practise questions, negation and past events in everyday situations
 
-**Status** — Stage 1 is implemented. Stages 2–6 remain planned. Build the first four stages before combining their skills in the detective game.
+**Status** — Stages 1 and 2 are implemented. Stages 3–6 remain planned. Build the first four stages before combining their skills in the detective game.
 
 #### 1. In-Negattiv — Negation
 
@@ -56,9 +56,9 @@ The design remains a proposal until that validation work begins: [multi-language
 
 #### 2. Il-Liġi — Law and Justice
 
-Build a vocabulary page with about 35–40 words and expressions covering people, places, offences, rights, obligations, evidence and actions. Reuse existing entries such as *xhud*, *qorti* and *avukat* so learners keep their review history.
+[Il-Liġi](../il_ligi.html) covers 38 words and expressions for people, places, offences, rights, obligations, evidence and actions. Six entries reuse existing Review cards, including *xhud*, *qorti* and *avukat*.
 
-Pair the cards with an original police station dialogue and a short incident report. Ask learners to match roles to definitions, complete sentences, answer comprehension questions and write a short opinion about a community rule.
+An original police station dialogue and incident report follow Lea's missing bicycle wheel. [My practice](../today.html?level=mixed&topic=il-ligi) includes one role matching task, four gaps and five reading questions. Learners can also draft an opinion about a park closing time and compare it with a bilingual model.
 
 #### 3. Kliem Interrogattiv and Il-Passat — Questions and past tense
 

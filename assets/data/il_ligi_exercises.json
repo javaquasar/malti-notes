@@ -1,0 +1,180 @@
+{
+  "schemaVersion": 2,
+  "source": {
+    "kind": "site",
+    "page": "il_ligi.html"
+  },
+  "topic": "Il-Liġi",
+  "sets": [
+    {
+      "id": "il-ligi",
+      "sourcePage": "il_ligi.html#practice",
+      "title": "Il-Liġi",
+      "passPercent": 80,
+      "items": [
+        {
+          "id": "law-roles",
+          "type": "matching",
+          "assessmentMode": "recognition",
+          "sourcePage": "il_ligi.html#people",
+          "prompt": "Qabbel kull persuna ma' dak li tagħmel.",
+          "answer": "Ix-xhud jgħid x'ra. L-imħallef jiddeċiedi l-każ. L-avukat jagħti pariri legali.",
+          "answerTranslation": "The witness says what they saw. The judge decides the case. The lawyer gives legal advice.",
+          "explanation": "Match each role to its action. Giving evidence is different from deciding the case or advising a client.",
+          "hint": "Start with the person who saw what happened.",
+          "pairs": [
+            {
+              "left": "Jgħid x'ra.",
+              "right": "xhud"
+            },
+            {
+              "left": "Jiddeċiedi l-każ.",
+              "right": "imħallef"
+            },
+            {
+              "left": "Jagħti pariri legali.",
+              "right": "avukat"
+            }
+          ],
+          "sortChoices": true
+        },
+        {
+          "id": "law-station",
+          "type": "fill-blank",
+          "assessmentMode": "production",
+          "sourcePage": "il_ligi.html#places",
+          "prompt": "Mort l-___ tal-pulizija biex nagħmel rapport.",
+          "answer": "għassa",
+          "answerTranslation": "I went to the police station to make a report.",
+          "explanation": "Għassa tal-pulizija means police station. Only the first noun is missing.",
+          "hint": "Write the place where an officer takes a report."
+        },
+        {
+          "id": "law-rights",
+          "type": "fill-blank",
+          "assessmentMode": "production",
+          "sourcePage": "il_ligi.html#rules",
+          "prompt": "Kull ċittadin għandu drittijiet u ___.",
+          "answer": "dmirijiet",
+          "answerTranslation": "Every citizen has rights and duties.",
+          "explanation": "Dmirijiet is the plural of dmir. Obbligi (obligations) and responsabbiltajiet (responsibilities) also fit.",
+          "hint": "Use a plural noun for duties or obligations.",
+          "accepted": [
+            "dmirijiet",
+            "obbligi",
+            "responsabbiltajiet"
+          ]
+        },
+        {
+          "id": "law-fine",
+          "type": "fill-blank",
+          "assessmentMode": "production",
+          "sourcePage": "il_ligi.html#offences",
+          "prompt": "Is-sewwieq ħallas ___ ta' ħamsin ewro.",
+          "answer": "multa",
+          "answerTranslation": "The driver paid a fine of fifty euros.",
+          "explanation": "A multa is a sum of money paid as a penalty.",
+          "hint": "Which penalty is paid in euros?",
+          "gloss": "fine"
+        },
+        {
+          "id": "law-evidence",
+          "type": "fill-blank",
+          "assessmentMode": "production",
+          "sourcePage": "il_ligi.html#evidence",
+          "prompt": "Il-pulizija ġabru l-___ kollha dwar il-każ.",
+          "answer": "evidenza",
+          "answerTranslation": "The police collected all the evidence about the case.",
+          "explanation": "Evidenza is used as a collective noun here. The article is already in the sentence.",
+          "hint": "Use the word for evidence that starts with a vowel.",
+          "gloss": "evidence"
+        },
+        {
+          "id": "law-missing",
+          "type": "multiple-choice",
+          "assessmentMode": "recognition",
+          "sourcePage": "il_ligi.html#station",
+          "passage": "station",
+          "prompt": "X'serqu lil Lea?",
+          "answer": "Ir-rota ta' quddiem biss.",
+          "answerTranslation": "Only the front wheel.",
+          "explanation": "Lea corrects the officer. Biss limits the theft to a single part.",
+          "hint": "Read Lea's reply to the officer's first question.",
+          "choices": [
+            "Ir-rota kollha.",
+            "Ir-rota ta' quddiem biss.",
+            "Is-serratura biss."
+          ]
+        },
+        {
+          "id": "law-bench",
+          "type": "multiple-choice",
+          "assessmentMode": "recognition",
+          "sourcePage": "il_ligi.html#station",
+          "passage": "station",
+          "prompt": "X'kien hemm ħdejn ir-rota?",
+          "answer": "Bank aħdar.",
+          "answerTranslation": "A green bench.",
+          "explanation": "Here bank means a bench. Lea mentions its colour to identify the spot.",
+          "hint": "Find the landmark in the answer to Fejn.",
+          "choices": [
+            "Bank iswed.",
+            "Bank aħmar.",
+            "Bank aħdar."
+          ]
+        },
+        {
+          "id": "law-time",
+          "type": "multiple-choice",
+          "assessmentMode": "recognition",
+          "sourcePage": "il_ligi.html#report",
+          "passage": "report",
+          "prompt": "Kemm damet ir-rota quddiem il-librerija qabel ma ħarġet Lea?",
+          "answer": "Siegħa.",
+          "answerTranslation": "One hour.",
+          "explanation": "Lea left her bicycle at three and came out at four. The report does not say exactly when the theft happened.",
+          "hint": "Compare the two times in the report.",
+          "choices": [
+            "Siegħa.",
+            "Sagħtejn.",
+            "Tliet sigħat."
+          ]
+        },
+        {
+          "id": "law-witness",
+          "type": "multiple-choice",
+          "assessmentMode": "recognition",
+          "sourcePage": "il_ligi.html#report",
+          "passage": "report",
+          "prompt": "X'nafu dwar ix-xhud?",
+          "answer": "Sema' ħoss, imma ma ra lil ħadd.",
+          "answerTranslation": "He heard a noise but saw no one.",
+          "explanation": "The witness heard something. Ma ra lil ħadd rules out seeing a person.",
+          "hint": "Distinguish hearing from seeing.",
+          "choices": [
+            "Ra lil xi ħadd jaħrab.",
+            "Sema' ħoss, imma ma ra lil ħadd.",
+            "Ma sema' xejn."
+          ]
+        },
+        {
+          "id": "law-case",
+          "type": "multiple-choice",
+          "assessmentMode": "recognition",
+          "sourcePage": "il_ligi.html#report",
+          "passage": "report",
+          "prompt": "X'nafu dwar il-każ?",
+          "answer": "Għadu miftuħ.",
+          "answerTranslation": "It is still open.",
+          "explanation": "Għadu means still. The last line tells us the investigation has not ended.",
+          "hint": "Check the final sentence for an update.",
+          "choices": [
+            "L-imħallef iddeċieda l-każ.",
+            "Il-każ ingħalaq.",
+            "Għadu miftuħ."
+          ]
+        }
+      ]
+    }
+  ]
+}

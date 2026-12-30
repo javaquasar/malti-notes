@@ -1,0 +1,572 @@
+{
+  "schemaVersion": 2,
+  "source": {
+    "kind": "site",
+    "page": "il_ligi.html"
+  },
+  "page": "il_ligi.html",
+  "topic": "Il-Liġi",
+  "provenance": {
+    "intake": "Law and justice vocabulary prompts supplied by the learner. Existing Review IDs reference vocabulary_review_catalog.json.",
+    "editorialMethod": "Original teaching examples and English glosses for new entries. Linked entries retain their original definitions and review history. This page practises language."
+  },
+  "groups": [
+    {
+      "id": "law-people",
+      "title": "People in a case",
+      "itemType": "translation",
+      "items": [
+        {
+          "slug": "imhallef",
+          "maltese": "imħallef",
+          "english": "judge",
+          "example": "L-imħallef sema' lix-xhud.",
+          "exampleTranslation": "The judge heard the witness.",
+          "review": {
+            "enabled": true,
+            "type": "word"
+          },
+          "imageRole": "none",
+          "imageQuizEligible": false
+        },
+        {
+          "slug": "avukat",
+          "maltese": "avukat / avukata",
+          "english": "lawyer (male / female)",
+          "example": "L-avukata taħdem f'uffiċċju.",
+          "exampleTranslation": "The lawyer works in an office.",
+          "review": {
+            "enabled": true,
+            "type": "word",
+            "existingIds": [
+              "word::getting-to-know-vocabulary::avukat"
+            ]
+          },
+          "imageRole": "none",
+          "imageQuizEligible": false
+        },
+        {
+          "slug": "pulizija",
+          "maltese": "pulizija",
+          "english": "police officer; police",
+          "example": "Il-pulizija jgħin lin-nies.",
+          "exampleTranslation": "The police officer helps people.",
+          "review": {
+            "enabled": true,
+            "type": "word",
+            "existingIds": [
+              "word::getting-to-know-vocabulary::pulizija"
+            ]
+          },
+          "imageRole": "none",
+          "imageQuizEligible": false
+        },
+        {
+          "slug": "xhud",
+          "maltese": "xhud",
+          "english": "witness",
+          "example": "Huwa xhud.",
+          "exampleTranslation": "He is a witness.",
+          "review": {
+            "enabled": true,
+            "type": "word",
+            "existingIds": [
+              "word::daily-problems::xhud",
+              "word::year-4-exam::xhud"
+            ]
+          },
+          "imageRole": "none",
+          "imageQuizEligible": false
+        },
+        {
+          "slug": "vittma",
+          "maltese": "vittma",
+          "english": "victim",
+          "example": "Il-vittma tal-frodi talbet l-għajnuna.",
+          "exampleTranslation": "The victim of the fraud asked for help.",
+          "review": {
+            "enabled": true,
+            "type": "word"
+          },
+          "imageRole": "none",
+          "imageQuizEligible": false
+        },
+        {
+          "slug": "suspettat",
+          "maltese": "suspettat",
+          "english": "suspect",
+          "example": "Il-pulizija tkellem mas-suspettat.",
+          "exampleTranslation": "The police officer spoke to the suspect.",
+          "review": {
+            "enabled": true,
+            "type": "word"
+          },
+          "imageRole": "none",
+          "imageQuizEligible": false
+        },
+        {
+          "slug": "cittadin",
+          "maltese": "ċittadin",
+          "english": "citizen",
+          "example": "Kull ċittadin jista' jagħti l-opinjoni tiegħu.",
+          "exampleTranslation": "Every citizen can give their opinion.",
+          "review": {
+            "enabled": true,
+            "type": "word"
+          },
+          "imageRole": "none",
+          "imageQuizEligible": false
+        }
+      ]
+    },
+    {
+      "id": "law-places",
+      "title": "Places and principles",
+      "itemType": "translation",
+      "items": [
+        {
+          "slug": "qorti",
+          "maltese": "qorti",
+          "english": "law court",
+          "example": "Din hija qorti.",
+          "exampleTranslation": "This is a law court.",
+          "review": {
+            "enabled": true,
+            "type": "word",
+            "existingIds": [
+              "word::daily-problems::qorti",
+              "word::year-4-exam::qorti"
+            ]
+          },
+          "imageRole": "none",
+          "imageQuizEligible": false
+        },
+        {
+          "slug": "ghassa-tal-pulizija",
+          "maltese": "għassa tal-pulizija",
+          "english": "police station",
+          "example": "L-għassa tal-pulizija ħdejn il-bank.",
+          "exampleTranslation": "The police station is next to the bank.",
+          "review": {
+            "enabled": true,
+            "type": "word",
+            "existingIds": [
+              "word::directions::ghassa-tal-pulizija",
+              "word::year-4-exam::ghassa-tal-pulizija"
+            ]
+          },
+          "imageRole": "none",
+          "imageQuizEligible": false
+        },
+        {
+          "slug": "habs",
+          "maltese": "ħabs",
+          "english": "prison",
+          "example": "Il-ħabs jinsab barra l-belt.",
+          "exampleTranslation": "The prison is outside the city.",
+          "review": {
+            "enabled": true,
+            "type": "word"
+          },
+          "imageRole": "none",
+          "imageQuizEligible": false
+        },
+        {
+          "slug": "ligi",
+          "maltese": "liġi",
+          "english": "law",
+          "example": "Qrajna dwar liġi ġdida.",
+          "exampleTranslation": "We read about a new law.",
+          "review": {
+            "enabled": true,
+            "type": "word"
+          },
+          "imageRole": "none",
+          "imageQuizEligible": false
+        },
+        {
+          "slug": "gustizzja",
+          "maltese": "ġustizzja",
+          "english": "justice",
+          "example": "Il-familja trid ġustizzja.",
+          "exampleTranslation": "The family wants justice.",
+          "review": {
+            "enabled": true,
+            "type": "word"
+          },
+          "imageRole": "none",
+          "imageQuizEligible": false
+        }
+      ]
+    },
+    {
+      "id": "law-rules",
+      "title": "Rights and responsibilities",
+      "itemType": "translation",
+      "items": [
+        {
+          "slug": "dritt",
+          "maltese": "dritt",
+          "english": "right",
+          "example": "Għandi dritt nitkellem.",
+          "exampleTranslation": "I have a right to speak.",
+          "review": {
+            "enabled": true,
+            "type": "word"
+          },
+          "imageRole": "none",
+          "imageQuizEligible": false
+        },
+        {
+          "slug": "dmir",
+          "maltese": "dmir",
+          "english": "duty",
+          "example": "Hu dmirna li nżommu l-park nadif.",
+          "exampleTranslation": "It is our duty to keep the park clean.",
+          "review": {
+            "enabled": true,
+            "type": "word"
+          },
+          "imageRole": "none",
+          "imageQuizEligible": false
+        },
+        {
+          "slug": "obbligu",
+          "maltese": "obbligu",
+          "english": "obligation",
+          "example": "Il-ħlas huwa obbligu.",
+          "exampleTranslation": "Payment is an obligation.",
+          "review": {
+            "enabled": true,
+            "type": "word"
+          },
+          "imageRole": "none",
+          "imageQuizEligible": false
+        },
+        {
+          "slug": "responsabbilta",
+          "maltese": "responsabbiltà",
+          "english": "responsibility",
+          "example": "Min se jieħu r-responsabbiltà?",
+          "exampleTranslation": "Who will take responsibility?",
+          "review": {
+            "enabled": true,
+            "type": "word"
+          },
+          "imageRole": "none",
+          "imageQuizEligible": false
+        },
+        {
+          "slug": "regola",
+          "maltese": "regola",
+          "english": "rule",
+          "example": "Naqbel ma' din ir-regola.",
+          "exampleTranslation": "I agree with this rule.",
+          "review": {
+            "enabled": true,
+            "type": "word"
+          },
+          "imageRole": "none",
+          "imageQuizEligible": false
+        },
+        {
+          "slug": "ordni",
+          "maltese": "ordni",
+          "english": "order",
+          "example": "Il-pulizija jżommu l-ordni.",
+          "exampleTranslation": "The police keep order.",
+          "review": {
+            "enabled": true,
+            "type": "word"
+          },
+          "imageRole": "none",
+          "imageQuizEligible": false
+        },
+        {
+          "slug": "sigurta",
+          "maltese": "sigurtà",
+          "english": "safety",
+          "example": "Is-sigurtà tat-tfal hija importanti.",
+          "exampleTranslation": "Children's safety is important.",
+          "review": {
+            "enabled": true,
+            "type": "word"
+          },
+          "imageRole": "none",
+          "imageQuizEligible": false
+        }
+      ]
+    },
+    {
+      "id": "law-offences",
+      "title": "Offences and consequences",
+      "itemType": "translation",
+      "items": [
+        {
+          "slug": "reat",
+          "maltese": "reat",
+          "english": "offence",
+          "example": "Is-serq huwa reat.",
+          "exampleTranslation": "Theft is an offence.",
+          "review": {
+            "enabled": true,
+            "type": "word"
+          },
+          "imageRole": "none",
+          "imageQuizEligible": false
+        },
+        {
+          "slug": "serq",
+          "maltese": "serq",
+          "english": "theft",
+          "example": "Irrappurtajt is-serq tar-rota.",
+          "exampleTranslation": "I reported the theft of the bicycle.",
+          "review": {
+            "enabled": true,
+            "type": "word"
+          },
+          "imageRole": "none",
+          "imageQuizEligible": false
+        },
+        {
+          "slug": "frodi",
+          "maltese": "frodi",
+          "english": "fraud",
+          "example": "Dan hu każ ta' frodi.",
+          "exampleTranslation": "This is a case of fraud.",
+          "review": {
+            "enabled": true,
+            "type": "word"
+          },
+          "imageRole": "none",
+          "imageQuizEligible": false
+        },
+        {
+          "slug": "vandalizmu",
+          "maltese": "vandaliżmu",
+          "english": "vandalism",
+          "example": "Rajna sinjali ta' vandaliżmu fil-ġnien.",
+          "exampleTranslation": "We saw signs of vandalism in the garden.",
+          "review": {
+            "enabled": true,
+            "type": "word"
+          },
+          "imageRole": "none",
+          "imageQuizEligible": false
+        },
+        {
+          "slug": "hsara",
+          "maltese": "ħsara",
+          "english": "damage",
+          "example": "Kien hemm ħsara fil-bieb.",
+          "exampleTranslation": "There was damage to the door.",
+          "review": {
+            "enabled": true,
+            "type": "word"
+          },
+          "imageRole": "none",
+          "imageQuizEligible": false
+        },
+        {
+          "slug": "multa",
+          "maltese": "multa",
+          "english": "fine",
+          "example": "Ħallas multa ta' għoxrin ewro.",
+          "exampleTranslation": "He paid a fine of twenty euros.",
+          "review": {
+            "enabled": true,
+            "type": "word"
+          },
+          "imageRole": "none",
+          "imageQuizEligible": false
+        },
+        {
+          "slug": "kastig",
+          "maltese": "kastig",
+          "english": "punishment",
+          "example": "Il-kastig kien iebes wisq.",
+          "exampleTranslation": "The punishment was too harsh.",
+          "review": {
+            "enabled": true,
+            "type": "word"
+          },
+          "imageRole": "none",
+          "imageQuizEligible": false
+        }
+      ]
+    },
+    {
+      "id": "law-evidence",
+      "title": "Reports and evidence",
+      "itemType": "translation",
+      "items": [
+        {
+          "slug": "kaz",
+          "maltese": "każ",
+          "english": "case",
+          "example": "Il-każ għadu miftuħ.",
+          "exampleTranslation": "The case is still open.",
+          "review": {
+            "enabled": true,
+            "type": "word"
+          },
+          "imageRole": "none",
+          "imageQuizEligible": false
+        },
+        {
+          "slug": "rapport",
+          "maltese": "rapport",
+          "english": "report",
+          "example": "Għamilt rapport fl-għassa.",
+          "exampleTranslation": "I made a report at the police station.",
+          "review": {
+            "enabled": true,
+            "type": "word"
+          },
+          "imageRole": "none",
+          "imageQuizEligible": false
+        },
+        {
+          "slug": "evidenza",
+          "maltese": "evidenza",
+          "english": "evidence",
+          "example": "Il-pulizija qed jiġbru l-evidenza.",
+          "exampleTranslation": "The police are collecting the evidence.",
+          "review": {
+            "enabled": true,
+            "type": "word"
+          },
+          "imageRole": "none",
+          "imageQuizEligible": false
+        },
+        {
+          "slug": "prova",
+          "maltese": "prova",
+          "english": "proof",
+          "example": "Għandek prova ta' dan?",
+          "exampleTranslation": "Do you have proof of this?",
+          "review": {
+            "enabled": true,
+            "type": "word"
+          },
+          "imageRole": "none",
+          "imageQuizEligible": false
+        },
+        {
+          "slug": "investigazzjoni",
+          "maltese": "investigazzjoni",
+          "english": "investigation",
+          "example": "L-investigazzjoni bdiet ilbieraħ.",
+          "exampleTranslation": "The investigation started yesterday.",
+          "review": {
+            "enabled": true,
+            "type": "word"
+          },
+          "imageRole": "none",
+          "imageQuizEligible": false
+        },
+        {
+          "slug": "xhieda",
+          "maltese": "xhieda",
+          "english": "testimony",
+          "example": "Ix-xhud ta x-xhieda tiegħu.",
+          "exampleTranslation": "The witness gave his testimony.",
+          "review": {
+            "enabled": true,
+            "type": "word"
+          },
+          "imageRole": "none",
+          "imageQuizEligible": false
+        },
+        {
+          "slug": "deskrizzjoni",
+          "maltese": "deskrizzjoni",
+          "english": "description",
+          "example": "Tista' tagħtini deskrizzjoni tar-rota?",
+          "exampleTranslation": "Can you give me a description of the bicycle?",
+          "review": {
+            "enabled": true,
+            "type": "word"
+          },
+          "imageRole": "none",
+          "imageQuizEligible": false
+        }
+      ]
+    },
+    {
+      "id": "law-actions",
+      "title": "Actions",
+      "itemType": "translation",
+      "items": [
+        {
+          "slug": "jirrapporta",
+          "maltese": "jirrapporta",
+          "english": "he reports",
+          "example": "Hu jirrapporta l-ħsara lill-kunsill.",
+          "exampleTranslation": "He reports the damage to the council.",
+          "review": {
+            "enabled": true,
+            "type": "word"
+          },
+          "imageRole": "none",
+          "imageQuizEligible": false
+        },
+        {
+          "slug": "jinvestiga",
+          "maltese": "jinvestiga",
+          "english": "he investigates",
+          "example": "L-ispettur jinvestiga l-każ.",
+          "exampleTranslation": "The inspector investigates the case.",
+          "review": {
+            "enabled": true,
+            "type": "word"
+          },
+          "imageRole": "none",
+          "imageQuizEligible": false
+        },
+        {
+          "slug": "jiddefendi",
+          "maltese": "jiddefendi",
+          "english": "he defends",
+          "example": "L-avukat jiddefendi lill-klijent.",
+          "exampleTranslation": "The lawyer defends the client.",
+          "review": {
+            "enabled": true,
+            "type": "word",
+            "existingIds": [
+              "word::getting-to-know-vocabulary::jiddefendi"
+            ]
+          },
+          "imageRole": "none",
+          "imageQuizEligible": false
+        },
+        {
+          "slug": "jobdi",
+          "maltese": "jobdi",
+          "english": "he obeys",
+          "example": "Is-sewwieq jobdi l-liġi.",
+          "exampleTranslation": "The driver obeys the law.",
+          "review": {
+            "enabled": true,
+            "type": "word"
+          },
+          "imageRole": "none",
+          "imageQuizEligible": false
+        },
+        {
+          "slug": "jikser-il-ligi",
+          "maltese": "jikser il-liġi",
+          "english": "he breaks the law",
+          "example": "Min jisraq jikser il-liġi.",
+          "exampleTranslation": "Anyone who steals breaks the law.",
+          "review": {
+            "enabled": true,
+            "type": "word"
+          },
+          "imageRole": "none",
+          "imageQuizEligible": false
+        }
+      ]
+    }
+  ]
+}

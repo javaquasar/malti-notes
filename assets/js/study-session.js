@@ -37,13 +37,24 @@
     return entry.levelId === 'b3' ? './b3_revision.html#' + entry.id
       : './course_chapter.html?chapter=' + encodeURIComponent(entry.id);
   }
+  const readings = new Map();
+  async function loadPractice(file, selected) {
+    if (!selected.readingFile) return load(file);
+    const [bank, texts] = await Promise.all([load(file), load(selected.readingFile)]);
+    for (const group of texts.groups) {
+      if (group.verificationStatus === 'needs-review') continue;
+      readings.set(group.id, group.items.filter(item => item.verificationStatus !== 'needs-review' && item.maltese)
+        .map(item => item.maltese).join(' '));
+    }
+    return bank;
+  }
   async function planFor(selected) {
     const options = { levelId: selected.levelId, chapterId: selected.id, limit: 6,
       targetProgress: runner.getTargetProgress(), helpQueue: state().helpQueue || [] };
     if (selected.levelId === 'b3') return core.planB3(b3, object(all().b3Revision).core, options);
     if (!payloads.has(selected.id)) {
       const file = selected.practiceFile || manifest.chapters.find(chapter => chapter.id === selected.id).file;
-      payloads.set(selected.id, load(file).catch(error => { payloads.delete(selected.id); throw error; }));
+      payloads.set(selected.id, loadPractice(file, selected).catch(error => { payloads.delete(selected.id); throw error; }));
     }
     const payload = await payloads.get(selected.id);
     if (selected.practiceFile) {
@@ -159,6 +170,7 @@
       ? `Continue at question ${saved.index + 1} of ${saved.entries.length}. Your answers are saved.`
       : isFixedPractice(route) ? repeats ? (route.repeatSetId ? 'Try a different example for each question on your repeat list.'
         : 'Answer again without hints to clear your repeat list.')
+        : route.id === 'il-ligi' ? `${plan.fullCount} questions. Match roles, fill gaps and read an incident report.`
         : route.id === 'in-negattiv' ? `${plan.fullCount} questions. Choose, build or write the negative sentence.`
         : `${plan.fullCount} questions. Write a complete sentence in Maltese for each one.`
         : `${plan.entries.length} short questions, one at a time.`);
@@ -217,7 +229,7 @@
   }
   function showSupport(entry, result) {
     const id = entry.item.id, support = core.supportFor(entry, plan.catalog);
-    const hintOnly = entry.item.gameFormat === 'listen' || entry.chapterId === 'in-negattiv';
+    const hintOnly = entry.item.gameFormat === 'listen' || ['in-negattiv', 'il-ligi'].includes(entry.chapterId);
     const hinted = session.hints[id] === true;
     const example = !hintOnly && hinted && object(session.examples)[id] === true && Boolean(support.model);
     const solution = !hintOnly && hinted && object(session.solutions)[id] === true;
@@ -315,6 +327,9 @@
     const pronunciation = find('[data-study-checked-audio-for]');
     if (pronunciation) pronunciation.hidden = !visible || pronunciation.dataset.studyCheckedAudioFor !== entry.chapterId;
     let maltese = visible && !/[.!?,]$/.test(answer) ? answer + '.' : answer;
+    if (visible && entry.chapterId === 'il-ligi' && entry.item.type === 'fill-blank') {
+      maltese = entry.item.prompt.replace('___', answer);
+    }
     const negation = entry.chapterId === 'in-negattiv';
     showNegation(visible && negation ? entry.item : null);
     if (gameFormat === 'listen' && !negation) {
@@ -335,6 +350,28 @@
     }
   }
 
+  function showLawContext(entry) {
+    const box = find('[data-study-law-context]');
+    box.hidden = true;
+    if (entry.chapterId !== 'il-ligi') return;
+    const { passage, gloss, type } = entry.item;
+    const label = passage ? (passage === 'station' ? 'At the police station' : 'Incident report')
+      : type === 'matching' ? 'Match each description to a person.'
+      : gloss ? `Write the Maltese word for “${gloss}”.` : 'Fill the gap with one Maltese word.';
+    say('[data-study-law-label]', label);
+    say('[data-study-law-text]', readings.get(passage) || '');
+    find('[data-study-law-text]').hidden = !passage;
+    box.hidden = false;
+    if (entry.item.sortChoices) {
+      panel.querySelectorAll('select[data-match-index]').forEach(select => {
+        const choices = Array.from(select.options).filter(option => option.value);
+        choices.sort((a, b) => a.value.localeCompare(b.value, 'mt')).forEach(option => select.add(option));
+      });
+    }
+    panel.querySelectorAll('.exercise-question-header, .exercise-choice, [data-exercise-answer], .exercise-match-row span, option:not([value=""])')
+      .forEach(node => { node.lang = 'mt'; });
+  }
+
   function drawStep() {
     if (!session || core.summary(session).complete) { if (session) showFinish(); return; }
     rendering = true;
@@ -344,6 +381,7 @@
     activeSet.items[0].sourcePage = entry.help.sourcePage && entry.help.sourcePage !== 'course_chapter.html'
       ? entry.help.sourcePage : sourceLink(route);
     runner.render(panel, activeSet);
+    showLawContext(entry);
     panel.hidden = result?.previousQuestion === true;
     const runnerHeading = panel.querySelector('header');
     if (runnerHeading) runnerHeading.hidden = true;
@@ -401,8 +439,14 @@
     if (!session.entries.length) { status('Choose another topic to practise.'); return; }
     session.helpQueue = state().helpQueue || [];
     persistSession(); drawStep();
-    find('[data-study-session]').scrollIntoView({ block: 'start' });
-    find('[data-study-session-title]').tabIndex = -1; find('[data-study-session-title]').focus();
+    focusStep();
+  }
+  function focusStep() {
+    if (core.summary(session).complete) return;
+    const title = find('[data-study-session-title]');
+    title.tabIndex = -1;
+    title.focus({ preventScroll: true });
+    find('[data-study-session]').scrollIntoView({ block: 'start', behavior: 'instant' });
   }
   function assist(stage) {
     const id = session?.entries[session.index]?.item.id;
@@ -436,7 +480,7 @@
     find('[data-study-hint]').addEventListener('click', () => assist('clue'));
     find('[data-study-model]').addEventListener('click', () => assist('example'));
     find('[data-study-solution]').addEventListener('click', () => assist('solution'));
-    find('[data-study-next]').addEventListener('click', () => { if (!session || !session.results[session.entries[session.index]?.item.id]?.checked) return; session = core.advance(session); persistSession(); drawStep(); });
+    find('[data-study-next]').addEventListener('click', () => { if (!session || !session.results[session.entries[session.index]?.item.id]?.checked) return; session = core.advance(session); persistSession(); drawStep(); focusStep(); });
     find('[data-study-ask]').addEventListener('click', () => {
       if (!session) return;
       remember(); session.helpQueue = state().helpQueue || []; session = core.requestHelp(session); persistSession(); drawStep();

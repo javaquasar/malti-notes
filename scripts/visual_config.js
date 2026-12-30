@@ -37,6 +37,7 @@ const fullPageVisualPages = [
   "school_classroom.html",
   "transport_travel.html",
   "in_negattiv.html",
+  "il_ligi.html",
   "imperative_verbs.html?course=b2&chapter=b2-hobbies&step=3&view=chapter",
   "verbs_guide.html",
   "weather.html",

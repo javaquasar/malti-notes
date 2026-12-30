@@ -62,6 +62,8 @@ const coreAssets = [
   "./assets/data/homonyms_synonyms_examples.json",
   "./assets/data/opposites_examples.json",
   "./assets/data/comparisons_examples.json",
+  "./assets/data/il_ligi_examples.json",
+  "./assets/data/il_ligi_exercises.json",
   "./assets/data/in_negattiv_examples.json",
   "./assets/data/in_negattiv_exercises.json",
   "./assets/data/describe_compare_exercises.json",

@@ -24,7 +24,8 @@ const originalSets = chapterFiles.flatMap(chapter => chapter.data.assessmentSets
 const items = new Map(originalSets.flatMap(set => set.items).map(item => [item.id, item]));
 bank.chapters.forEach(chapter => chapter.patterns.forEach(pattern => [...pattern.variants, pattern.transfer].filter(Boolean).forEach(item => items.set(item.id, item))));
 const negation = read('assets/data/in_negattiv_exercises.json').sets.find(set => set.id === 'in-negattiv');
-const fixedSets = [negation, lesson05, contextPractice, contextRepeats, postcardPractice, postcardRepeats, ...synonymSets];
+const law = read('assets/data/il_ligi_exercises.json').sets[0];
+const fixedSets = [law, negation, lesson05, contextPractice, contextRepeats, postcardPractice, postcardRepeats, ...synonymSets];
 fixedSets.flatMap(set => set.items).forEach(item => items.set(item.id, item));
 const wholeCheckIds = new Set([...originalSets.map(set => set.id), ...bank.chapters.map(chapter => chapter.id + '-check'), 'b3-mixed-check', bank.finalSet.id]);
 const key = 'malti_topic_practice_v1';
@@ -283,6 +284,79 @@ async function main() {
     await check('B3 writes only independent pattern results and preserves previous B3 drafts, metadata and SRS', async () => {
       const f = await fixture('b3-pattern-progress');
       try { const page = f.page; await open(page); await level(page, 'b3', bank.chapters[0].id); await start(page); const independent = await submit(page); const state = await stored(page), result = state.b3Revision.core.patterns[independent.skillId][independent.mode]; assert.equal(result.attempts, 1); assert.equal(result.correct, 1); assert.equal(result.spacedSuccesses, 1); await next(page); const beforeHelp = (await stored(page)).b3Revision.core; await page.locator('[data-study-hint]').click(); await submit(page); assert.deepEqual((await stored(page)).b3Revision.core, beforeHelp, 'Helped B3 answers must not earn independent credit'); assert.deepEqual(await axe(page), []); await next(page); await page.locator('[data-study-ask]').click(); assert.deepEqual((await stored(page)).b3Revision.core, beforeHelp); await preserved(page); await capture(page, 'study-b3-task.png'); return { pattern: independent.skillId, mode: independent.mode, independentAttempts: 1, independentSpacedSuccesses: 1 }; } finally { await f.close(); }
+    });
+
+    await check('Il-Liġi preserves linked cards, grades all ten tasks and repeats a reading question', async () => {
+      const f = await fixture('il-ligi', { width: 320, hasTouch: true });
+      const { page } = f;
+      try {
+        await page.goto(base + '/il_ligi.html', { waitUntil: 'networkidle' });
+        const id = 'word::year-4-exam::xhud';
+        const cards = { ...legacyCards, [id]: { ...Object.values(legacyCards)[0], id, maltese: 'xhud', english: 'witness', sourcePage: 'year4_exam.html' } };
+        await page.evaluate(cards => localStorage.setItem('malti_review_cards_v2', JSON.stringify(cards)), cards);
+        await page.reload({ waitUntil: 'networkidle' });
+        await page.locator('[data-law-group] [data-review-id="' + id + '"]').first().waitFor({ state: 'attached' });
+        assert.equal(await page.locator('[data-law-group] figure').count(), 38);
+        assert.deepEqual(await jsonStorage(page, 'malti_review_cards_v2'), cards);
+        const draft = page.locator('#opinion textarea');
+        await page.locator('#opinion summary').first().tap();
+        await draft.fill('Naqbel ma’ din ir-regola.');
+        await page.reload({ waitUntil: 'networkidle' });
+        await draft.waitFor({ state: 'attached' });
+        assert.equal(await draft.inputValue(), 'Naqbel ma’ din ir-regola.');
+        await Promise.all([
+          page.waitForURL(base + '/today.html?level=mixed&topic=il-ligi'),
+          page.getByRole('link', { name: 'Practise 10 questions' }).tap()
+        ]);
+        await ready(page);
+        const round = await start(page, 10);
+        const missed = law.items.find(item => item.passage === 'report');
+        for (const { item } of round.entries) {
+          assert.equal(await page.locator('[data-study-checked-answer]').isVisible(), false);
+          assert.equal(await page.locator('[data-study-law-text]').isVisible(), Boolean(item.passage));
+          if (item.passage) {
+            assert.match(await page.locator('[data-study-law-text]').innerText(), /Lea/);
+            assert(await page.locator('[data-study-session-title]').evaluate(node => document.activeElement === node));
+            assert(await page.locator('[data-study-law-label]').evaluate(node => {
+              const top = node.getBoundingClientRect().top;
+              return top >= 0 && top < innerHeight;
+            }));
+          }
+          if (item.passage) {
+            await page.keyboard.press('Tab');
+            assert(await page.locator('[data-study-exercise] input:focus').count(), 'Tab reaches the new answer choices');
+          }
+          if (item.type === 'matching') {
+            const choices = await page.locator('[data-study-exercise] select').first().locator('option').allTextContents();
+            assert.notDeepEqual(choices.slice(1), item.pairs.map(pair => pair.right));
+          }
+          if (item.gloss) assert((await page.locator('[data-study-law-label]').innerText()).includes(item.gloss));
+          await submit(page, item.id !== missed.id, item.answer === 'dmirijiet' ? 'responsabbiltajiet' : undefined);
+          assert.equal(await page.locator('[data-study-checked-en]').innerText(), item.answerTranslation);
+          assert((await page.locator('.exercise-feedback').first().innerText()).includes(item.explanation));
+          if (item.type === 'fill-blank') assert.equal(await page.locator('[data-study-checked-mt]').innerText(), item.prompt.replace('___', item.answer));
+          assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+          if (item.passage) await page.locator('[data-study-next]').press('Enter');
+          else await page.locator('[data-study-next]').tap();
+        }
+        await page.locator('[data-study-finish]').waitFor();
+        await reload(page);
+        const repeats = await start(page, 1);
+        assert.equal(repeats.entries[0].item.id, missed.id);
+        assert(await page.locator('[data-study-law-text]').isVisible());
+        await submit(page);
+        await next(page);
+        assert.equal((await stored(page)).studySession.helpQueue.length, 0);
+        assert.deepEqual(await jsonStorage(page, 'malti_review_cards_v2'), cards);
+        assert.equal((await stored(page)).lawOpinion.answers['park-rule'], 'Naqbel ma’ din ir-regola.');
+        await page.goto(base + '/il_ligi.html', { waitUntil: 'networkidle' });
+        const linked = page.locator('[data-law-group] [data-review-id="' + id + '"]');
+        await linked.tap();
+        assert(!(await jsonStorage(page, 'malti_review_cards_v2'))[id]);
+        await linked.tap();
+        const restored = await jsonStorage(page, 'malti_review_cards_v2');
+        assert(restored[id] && !restored['word::daily-problems::xhud']);
+      } finally { await f.close(); }
     });
 
     await check('In-Negattiv compares ten sentences and repeats only the missed form', async () => {

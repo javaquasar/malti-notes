@@ -16,9 +16,16 @@
         return "[" + config.groupAttribute + '="' + groupId + '"]';
     }
 
+    // Resolve once so single-card and bulk actions agree after removal and re-addition.
+    const linkedIds = new WeakMap();
     function makeReviewId(item) {
         const config = getConfig();
         const store = getStore();
+        const ids = item.review?.existingIds;
+        if (ids?.length) {
+            if (!linkedIds.has(item)) linkedIds.set(item, ids.find(id => store?.hasWord(id)) || ids[0]);
+            return linkedIds.get(item);
+        }
         const key = store ? store.normalizeForKey(item.slug || item.maltese) : String(item.slug || item.maltese || "").toLowerCase();
         return "word::" + config.reviewPrefix + "::" + key;
     }
@@ -212,7 +219,10 @@
                     allItems.push(word);
                     return word;
                 });
-                if (getStore().syncWordContent) getStore().syncWordContent(words);
+                // A linked card keeps the original page's wording and review history.
+                if (getStore().syncWordContent) {
+                    getStore().syncWordContent(words.filter((_, index) => !publishableItems[index].review?.existingIds?.length));
+                }
 
                 const previous = container.previousElementSibling;
                 if (!previous || !previous.hasAttribute("data-section-review-row")) {

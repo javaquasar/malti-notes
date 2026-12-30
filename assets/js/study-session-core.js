@@ -37,6 +37,11 @@
             practiceFile: './assets/data/synonym_game_exercises.json', sourcePage: 'homonyms_synonyms.html#synonyms'
         }),
         Object.freeze({
+            id: 'il-ligi', levelId: 'mixed', levelLabel: 'Mixed practice', title: 'Il-Liġi',
+            practiceFile: './assets/data/il_ligi_exercises.json', readingFile: './assets/data/il_ligi_examples.json',
+            sourcePage: 'il_ligi.html#practice'
+        }),
+        Object.freeze({
             id: 'in-negattiv', levelId: 'mixed', levelLabel: 'Mixed practice', title: 'In-Negattiv',
             practiceFile: './assets/data/in_negattiv_exercises.json', sourcePage: 'in_negattiv.html#practice'
         })
