@@ -26,7 +26,6 @@
         sourcePage: 'il_ligi.html',
         reviewPrefix: 'il-ligi',
         pageToolbarSelector: '#station .toolbar-row',
-        individualReviewGroups: ['station', 'report'],
         groupViews: {
             station: { presentation: 'reading' },
             report: { presentation: 'reading' },
